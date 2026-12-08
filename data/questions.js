@@ -1,6 +1,6 @@
 window.LISTENING_DATA = {
   "schemaVersion": 1,
-  "weekLabel": "2026年11月9日〜13日（11月第2週）",
+  "weekLabel": "2026年12月7日〜11日の週",
   "days": [
     {
       "day": "mon",
@@ -19,46 +19,46 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "I checked this report three times, but I still can’t find the mistake.",
-                  "ja": "この報告書を3回見直したのに、まだ間違いが見つからないんだ。"
+                  "text": "Are you ready for your interview tomorrow?",
+                  "ja": "明日の面接の準備はできた？"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Take a break and look at it again after lunch.",
-                  "ja": "少し休んで、昼食のあとにもう一度見てみたら？"
+                  "text": "I think so, but my hands are shaking, and I can’t eat anything.",
+                  "ja": "できたと思うけれど、手が震えて何も食べられないの。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Maybe. My eyes are tired, and nothing makes sense anymore.",
-                  "ja": "そうかもね。目が疲れて、もう何も頭に入ってこないよ。"
+                  "text": "Take a deep breath. You’ll do well.",
+                  "ja": "深呼吸して。きっとうまくいくよ。"
                 }
               ],
               "question": {
-                "text": "How does the man feel?",
-                "ja": "男性はどう感じていますか。"
+                "text": "How does the woman feel?",
+                "ja": "女性はどう感じていますか。"
               },
               "choices": [
                 {
-                  "text": "relaxed",
-                  "ja": "くつろいでいる"
+                  "text": "nervous",
+                  "ja": "緊張している"
                 },
                 {
-                  "text": "frustrated",
-                  "ja": "いらだっている"
+                  "text": "bored",
+                  "ja": "退屈している"
                 },
                 {
-                  "text": "proud",
-                  "ja": "誇らしい"
+                  "text": "cheerful",
+                  "ja": "陽気な"
                 },
                 {
-                  "text": "curious",
-                  "ja": "好奇心がある"
+                  "text": "lonely",
+                  "ja": "寂しい"
                 }
               ],
-              "answer": 1,
-              "explanation": "何度確認しても間違いが見つからず、疲れて何も頭に入らないと言っています。その気持ちを表すのは frustrated（いらだっている）です。この単語は音声には出てきません。"
+              "answer": 0,
+              "explanation": "手が震えて食べ物も口に入らないほど、面接を前に緊張しています。その気持ちを表す語は nervous です。この単語は音声には出てきません。"
             },
             {
               "id": "mon-1-2",
@@ -66,46 +66,46 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "These two sofas look almost the same, but the gray one costs fifty dollars more.",
-                  "ja": "この2つのソファはほとんど同じに見えるけれど、グレーのほうが50ドル高いわ。"
+                  "text": "Two tickets for the seven o’clock show, please.",
+                  "ja": "7時の上映のチケットを2枚お願いします。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "It has a cover that you can wash in a machine, though.",
-                  "ja": "でも、そっちは洗濯機で洗えるカバーが付いているよ。"
+                  "text": "Certainly. Would you like popcorn or a drink?",
+                  "ja": "かしこまりました。ポップコーンか飲み物はいかがですか。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "That’s true. I have two cats, so that matters a lot.",
-                  "ja": "確かにそうね。猫を2匹飼っているから、それはとても大事だわ。"
+                  "text": "A large popcorn, and could we sit near the back?",
+                  "ja": "ポップコーンのLサイズを。それと、後ろのほうの席にできますか。"
                 }
               ],
               "question": {
-                "text": "What matters most to the woman?",
-                "ja": "女性にとって最も大切なことは何ですか。"
+                "text": "Where are the speakers?",
+                "ja": "2人はどこにいますか。"
               },
               "choices": [
                 {
-                  "text": "price",
-                  "ja": "値段"
+                  "text": "aquarium",
+                  "ja": "水族館"
                 },
                 {
-                  "text": "color",
-                  "ja": "色"
+                  "text": "museum",
+                  "ja": "博物館"
                 },
                 {
-                  "text": "delivery",
-                  "ja": "配達"
+                  "text": "restaurant",
+                  "ja": "レストラン"
                 },
                 {
-                  "text": "pets",
-                  "ja": "ペット"
+                  "text": "cinema",
+                  "ja": "映画館"
                 }
               ],
               "answer": 3,
-              "explanation": "洗えるカバーの話を聞いて、「猫を2匹飼っているので大事」と答えています。cats を言い換えた pets が正解です。値段の差は出ますが、決め手ではありません。"
+              "explanation": "上映時間のチケット、ポップコーン、後ろの席という話から、映画館（cinema）だとわかります。"
             },
             {
               "id": "mon-1-3",
@@ -113,20 +113,26 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Did you hand in your essay yet?",
-                  "ja": "もう作文は提出した？"
+                  "text": "How long should I boil the pasta?",
+                  "ja": "パスタはどのくらいゆでればいい？"
                 },
                 {
                   "speaker": "Man 2",
                   "gender": "male",
-                  "text": "Not yet. It’s due tomorrow, and I haven’t even written the conclusion.",
-                  "ja": "まだだよ。明日が締め切りで、結論もまだ書いていないんだ。"
+                  "text": "About ten minutes. Add a little salt to the water.",
+                  "ja": "10分くらいだよ。お湯に塩を少し入れてね。"
                 },
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Then stop talking to me and go write it!",
-                  "ja": "だったら、僕と話していないで書きに行きなよ！"
+                  "text": "And the sauce?",
+                  "ja": "ソースは？"
+                },
+                {
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "Just warm it in a pan.",
+                  "ja": "フライパンで温めるだけでいいよ。"
                 }
               ],
               "question": {
@@ -135,24 +141,24 @@ window.LISTENING_DATA = {
               },
               "choices": [
                 {
-                  "text": "assignment",
-                  "ja": "課題"
+                  "text": "shopping",
+                  "ja": "買い物"
                 },
                 {
-                  "text": "vacation",
-                  "ja": "休暇"
+                  "text": "traveling",
+                  "ja": "旅行"
                 },
                 {
-                  "text": "exam",
-                  "ja": "試験"
+                  "text": "cooking",
+                  "ja": "料理"
                 },
                 {
-                  "text": "lecture",
-                  "ja": "講義"
+                  "text": "studying",
+                  "ja": "勉強"
                 }
               ],
-              "answer": 0,
-              "explanation": "提出（hand in）・締め切り・結論という言葉から、書く課題の話だとわかります。essay を言い換えた assignment が正解です。"
+              "answer": 2,
+              "explanation": "パスタをゆでる時間、塩、ソースを温める方法の話です。料理（cooking）が正解です。"
             }
           ]
         },
@@ -165,125 +171,131 @@ window.LISTENING_DATA = {
               "id": "mon-2-1",
               "lines": [
                 {
-                  "speaker": "Woman",
+                  "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "I can’t decide between these two headphones. The red pair is thirty dollars cheaper.",
-                  "ja": "このヘッドホン2つで迷っているの。赤いほうが30ドル安いのよ。"
+                  "text": "Did you see the message? The study room we booked for Thursday is closed for repairs.",
+                  "ja": "メッセージを見た？木曜に予約した自習室が、修理で閉まるんだって。"
                 },
                 {
-                  "speaker": "Man",
-                  "gender": "male",
-                  "text": "But the black pair blocks outside noise. That’s important on the train.",
-                  "ja": "でも黒いほうは周りの音を遮るよ。電車の中では大事だよ。"
-                },
-                {
-                  "speaker": "Woman",
+                  "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "I know, but I mostly use them at home, and the red pair is lighter.",
-                  "ja": "わかっているけれど、ほとんど家で使うし、赤いほうが軽いの。"
+                  "text": "Oh no. We have to finish the poster before Friday. Could we meet on Wednesday instead?",
+                  "ja": "えっ、困ったわ。金曜までにポスターを仕上げないといけないのに。かわりに水曜に会えない？"
                 },
                 {
-                  "speaker": "Man",
-                  "gender": "male",
-                  "text": "Then the cheaper pair makes sense. You could use the extra money for a case.",
-                  "ja": "それなら安いほうで良さそうだね。浮いたお金でケースを買えるよ。"
-                },
-                {
-                  "speaker": "Woman",
+                  "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "Good idea. I’ll take the red ones.",
-                  "ja": "いい考えね。赤いのにするわ。"
+                  "text": "I have basketball practice until six on Wednesday. Is there any time after that?",
+                  "ja": "水曜は6時までバスケの練習があるの。そのあとで時間はある？"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "I could meet at seven if we do it online. Then I wouldn’t have to come back to campus.",
+                  "ja": "オンラインなら7時に会えるわ。そうすれば大学に戻らなくてすむし。"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Online is fine. I’ll make a shared folder, and you can send the pictures there.",
+                  "ja": "オンラインでいいわよ。共有フォルダを作るから、そこに写真を送ってね。"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "Great. I’ll upload them tonight.",
+                  "ja": "ありがとう。今夜アップロードするわ。"
                 }
               ],
               "question": {
-                "text": "What will the woman probably do?",
-                "ja": "女性はおそらく何をしますか。"
+                "text": "How will the speakers work together on Wednesday?",
+                "ja": "2人は水曜日にどのように作業しますか。"
               },
               "choices": [
                 {
-                  "text": "Buy the black pair for travel.",
-                  "ja": "旅行用に黒いヘッドホンを買う。"
+                  "text": "They will use another study room.",
+                  "ja": "別の自習室を使う。"
                 },
                 {
-                  "text": "Buy both pairs and compare them at home.",
-                  "ja": "両方買って家で比べる。"
+                  "text": "They will meet online in the evening.",
+                  "ja": "夕方にオンラインで会う。"
                 },
                 {
-                  "text": "Buy the red pair and a case.",
-                  "ja": "赤いヘッドホンとケースを買う。"
+                  "text": "They will meet on campus after practice.",
+                  "ja": "練習のあとで大学で会う。"
                 },
                 {
-                  "text": "Wait until the black pair costs less.",
-                  "ja": "黒いヘッドホンが安くなるまで待つ。"
+                  "text": "They will finish the poster on Friday.",
+                  "ja": "金曜日にポスターを仕上げる。"
                 }
               ],
-              "answer": 2,
-              "explanation": "女性は家で主に使うことと軽さから赤い方を選び、男性の「浮いたお金でケースを」という提案にも賛成しています。"
+              "answer": 1,
+              "explanation": "自習室が使えないため、練習が終わる6時のあと、7時からオンラインで作業することにしています。ポスターの期限は金曜日「まで」です。"
             },
             {
               "id": "mon-2-2",
               "lines": [
                 {
-                  "speaker": "Woman 1",
-                  "gender": "female",
-                  "text": "Do you have a minute? I have a dentist appointment on Friday afternoon, and I can’t change it.",
-                  "ja": "ちょっといい？金曜の午後に歯医者の予約があって、変えられないの。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Hello. I’m visiting for a week and want to see several cities. Would a rail pass be better than single tickets?",
+                  "ja": "こんにちは。1週間滞在して、いくつかの都市を見たいのですが、レールパスと1回券ではどちらがお得ですか。"
                 },
                 {
-                  "speaker": "Woman 2",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Do you want me to take your afternoon shift?",
-                  "ja": "私があなたの午後のシフトを代わりましょうか。"
+                  "text": "That depends on your plan. A seven-day pass costs two hundred dollars. How many long trips are you planning?",
+                  "ja": "計画によります。7日間のパスは200ドルです。遠出は何回の予定ですか。"
                 },
                 {
-                  "speaker": "Woman 1",
-                  "gender": "female",
-                  "text": "Yes, please. I’d work your Saturday morning shift in exchange.",
-                  "ja": "ええ、お願い。そのかわり、あなたの土曜の朝のシフトに入るわ。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Four or five. I think single tickets would cost about three hundred dollars.",
+                  "ja": "4〜5回です。1回券だと、300ドルくらいかかると思います。"
                 },
                 {
-                  "speaker": "Woman 2",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "That would be great. A relative is visiting, and I wanted the whole weekend free. But will the manager allow it?",
-                  "ja": "それは助かる。親戚が来るから、週末は丸ごと空けたかったの。でも店長は許してくれるかな。"
+                  "text": "Then the pass would save you money. You can ride any train without a reservation, except the express trains.",
+                  "ja": "それならパスのほうがお得です。特急以外は、予約なしでどの列車にも乗れます。"
                 },
                 {
-                  "speaker": "Woman 1",
-                  "gender": "female",
-                  "text": "I already asked. The manager said it’s fine if we both sign the new schedule.",
-                  "ja": "もう聞いたわ。2人でシフト表に署名すれば大丈夫だって。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "I’ll take the pass. Do I need to show my passport?",
+                  "ja": "パスにします。パスポートを見せる必要はありますか。"
                 },
                 {
-                  "speaker": "Woman 2",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Then let’s do it right now.",
-                  "ja": "じゃあ、今すぐやりましょう。"
+                  "text": "Yes, please. We need it to register the pass.",
+                  "ja": "はい、お願いします。パスの登録に必要なんです。"
                 }
               ],
               "question": {
-                "text": "What will the speakers do next?",
-                "ja": "2人は次に何をしますか。"
+                "text": "Why does the man decide to buy the rail pass?",
+                "ja": "男性はなぜレールパスを買うことにしましたか。"
               },
               "choices": [
                 {
-                  "text": "Ask the manager for permission.",
-                  "ja": "店長に許可をもらう。"
+                  "text": "It will cost less than separate tickets.",
+                  "ja": "1回券を別々に買うより安くなるから。"
                 },
                 {
-                  "text": "Book a dentist appointment.",
-                  "ja": "歯医者の予約を取る。"
+                  "text": "It is valid on all express trains.",
+                  "ja": "すべての特急に乗れるから。"
                 },
                 {
-                  "text": "Prepare for a visit from a relative.",
-                  "ja": "親戚の訪問の準備をする。"
+                  "text": "It can be bought without a passport.",
+                  "ja": "パスポートなしで買えるから。"
                 },
                 {
-                  "text": "Sign the changed schedule.",
-                  "ja": "変更したシフト表に署名する。"
+                  "text": "It can be used for more than a week.",
+                  "ja": "1週間より長く使えるから。"
                 }
               ],
-              "answer": 3,
-              "explanation": "店長への確認はすでに済んでおり、「2人で署名すればよい」と言われています。最後に「今すぐやろう」と言っているので、次の行動はシフト表への署名です。"
+              "answer": 0,
+              "explanation": "遠出が4〜5回なら、1回券で約300ドルかかるのに対し、パスは200ドルなので安くなります。特急は対象外で、購入にはパスポートが必要、期間は7日間です。"
             }
           ]
         },
@@ -297,35 +309,35 @@ window.LISTENING_DATA = {
               "lines": [
                 {
                   "speaker": "Announcer",
-                  "gender": "female",
-                  "text": "Good evening, everyone. This is a message from Harbor Swimming Center. Starting next Monday, the main pool will be closed for two weeks while workers replace the floor tiles. During this time, the smaller training pool will stay open, but it will be limited to lap swimming. Children’s lessons will move to the pool at Eastgate School, and a free bus will leave from our front entrance thirty minutes before each lesson. If you cannot attend the lessons at the new place, please speak to the front desk by Friday, and you may receive a refund for the classes you miss. Thank you for your patience.",
-                  "ja": "皆さま、こんばんは。ハーバー・スイミングセンターからのお知らせです。来週の月曜日から2週間、作業員が床のタイルを張り替えるため、メインプールは閉鎖されます。この間、小さいほうのトレーニング用プールは利用できますが、ラップ泳ぎ専用になります。子ども向けのレッスンはイーストゲート校のプールに移り、各レッスンの30分前に正面入口から無料バスが出ます。新しい場所でのレッスンに参加できない場合は、金曜日までに受付にお申し出ください。欠席する授業の返金を受けられる場合があります。ご理解のほど、よろしくお願いいたします。"
+                  "gender": "male",
+                  "text": "Good afternoon, and welcome to Riverside Park. The Winter Lights Festival begins this Friday and continues for ten days. More than two hundred lights will be turned on every evening at five thirty. Because the main gate will be crowded, we ask visitors to use the east gate, where the line for tickets is much shorter. Parking at the park will be closed during the festival. Instead, a free shuttle bus will run every fifteen minutes from the city hall parking lot. Hot drinks and snacks are sold near the pond, but please take your trash home with you. If it snows heavily, the festival may close early, so please check our website before you leave home.",
+                  "ja": "こんにちは。リバーサイド公園へようこそ。冬のイルミネーション祭りは今週の金曜日に始まり、10日間続きます。毎晩5時30分に200個以上の明かりがともります。正門は混み合うため、チケットの列がずっと短い東門をご利用ください。祭りの期間中、公園の駐車場は閉鎖されます。かわりに、市役所の駐車場から15分おきに無料のシャトルバスが出ます。池のそばで温かい飲み物や軽食を販売していますが、ごみはお持ち帰りください。大雪の場合は祭りが早く終わることがありますので、出発前にウェブサイトをご確認ください。"
                 }
               ],
               "question": {
-                "text": "What will happen to children’s swimming lessons?",
-                "ja": "子ども向けの水泳レッスンはどうなりますか。"
+                "text": "Why does the announcer ask visitors to use the east gate?",
+                "ja": "アナウンサーはなぜ、東門を使うよう求めていますか。"
               },
               "choices": [
                 {
-                  "text": "They will be canceled for two weeks.",
-                  "ja": "2週間中止になる。"
+                  "text": "Parking is available nearby.",
+                  "ja": "近くに駐車場があるから。"
                 },
                 {
-                  "text": "They will be held at a school pool.",
-                  "ja": "学校のプールで行われる。"
+                  "text": "It opens earlier than the main gate.",
+                  "ja": "正門より早く開くから。"
                 },
                 {
-                  "text": "They will use the smaller training pool.",
-                  "ja": "小さいトレーニング用プールを使う。"
+                  "text": "The line for tickets is shorter.",
+                  "ja": "チケットの列が短いから。"
                 },
                 {
-                  "text": "They will start thirty minutes earlier.",
-                  "ja": "30分早く始まる。"
+                  "text": "Hot drinks are cheaper there.",
+                  "ja": "そこでは温かい飲み物が安いから。"
                 }
               ],
-              "answer": 1,
-              "explanation": "子ども向けレッスンはイーストゲート校のプールに移ります。小さいプールはラップ泳ぎ専用、30分というのは無料バスが出る時間です。"
+              "answer": 2,
+              "explanation": "正門は混み合うため、チケットの列がずっと短い東門を勧めています。駐車場は閉鎖されます。"
             },
             {
               "id": "mon-3-2",
@@ -333,70 +345,82 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Thank you for seeing me. I got two job offers for the spring, and I can’t decide.",
-                  "ja": "お時間をいただきありがとうございます。春に向けて仕事を2つ誘われていて、決められないんです。"
+                  "text": "Thanks for helping me choose. I’ve seen two apartments, and both are nice.",
+                  "ja": "選ぶのを手伝ってくれてありがとう。アパートを2つ見て、どちらもよかったんだ。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Congratulations! What are they?",
-                  "ja": "おめでとう！どんな仕事なの？"
+                  "text": "Tell me about them.",
+                  "ja": "どんな部屋か教えて。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "One is at a bookstore near campus. It pays eleven dollars an hour, and I would work only on weekends. The other is at a call center. It pays fifteen dollars, but I’d work three weeknights.",
-                  "ja": "1つは大学の近くの書店で、時給は11ドル、働くのは週末だけです。もう1つはコールセンターで、時給は15ドルですが、平日の夜に3日働きます。"
+                  "text": "The first one is near my office. It’s fifteen minutes on foot, and the rent is nine hundred dollars. But the kitchen is very small.",
+                  "ja": "1つ目は会社の近くで、歩いて15分、家賃は900ドル。でも、キッチンがとても狭いんだ。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Your classes get harder in the spring, don’t they?",
-                  "ja": "春は授業が難しくなるのよね？"
+                  "text": "And the second?",
+                  "ja": "2つ目は？"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Yes. I have a lab course on Tuesday evenings. But the extra money would help with my tuition.",
-                  "ja": "はい。火曜の夜に実験の授業があります。でも、多く稼げれば学費の助けになります。"
+                  "text": "It’s thirty minutes from work by train, but the rent is only seven hundred, and it has a big kitchen and a balcony.",
+                  "ja": "会社から電車で30分だけど、家賃は700ドルだけで、広いキッチンとバルコニーがあるよ。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Weeknights would leave you less time to study, though. Why not ask the call center whether you could work only on weekends? If they say no, take the bookstore job.",
-                  "ja": "でも平日の夜だと勉強する時間が減るわよ。コールセンターに週末だけ働けないか聞いてみたら？だめなら書店の仕事にしなさい。"
+                  "text": "You love cooking, so the kitchen matters. And the train would give you time to read, wouldn’t it?",
+                  "ja": "あなたは料理が好きだから、キッチンは大事ね。それに、電車なら読書の時間もできるでしょう？"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "That’s a good plan. I’ll send them an email today.",
-                  "ja": "いい計画ですね。今日メールを送ります。"
+                  "text": "True. But I’m worried about getting up early.",
+                  "ja": "確かに。でも、早起きが心配なんだ。"
+                },
+                {
+                  "speaker": "Woman",
+                  "gender": "female",
+                  "text": "You’d save two hundred dollars every month. That’s a lot. I’d choose the second one.",
+                  "ja": "毎月200ドル節約できるのよ。大きいわ。私なら2つ目にする。"
+                },
+                {
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "You’re right. I’ll call them today.",
+                  "ja": "そうだね。今日、電話してみるよ。"
                 }
               ],
               "question": {
-                "text": "What does the woman suggest the man do?",
-                "ja": "女性は男性に何をするよう提案していますか。"
+                "text": "Why does the woman recommend the second apartment?",
+                "ja": "女性はなぜ2つ目のアパートを勧めていますか。"
               },
               "choices": [
                 {
-                  "text": "Change the day of his lab course.",
-                  "ja": "実験の授業の曜日を変える。"
+                  "text": "It is closer to the man’s office.",
+                  "ja": "男性の会社に近いから。"
                 },
                 {
-                  "text": "Take both jobs for a month.",
-                  "ja": "1か月間、両方の仕事をする。"
+                  "text": "It allows him to wake up later.",
+                  "ja": "起きる時間を遅くできるから。"
                 },
                 {
-                  "text": "Ask the call center about weekend work.",
-                  "ja": "コールセンターに週末の勤務について尋ねる。"
+                  "text": "It is in a quieter area.",
+                  "ja": "静かな地域にあるから。"
                 },
                 {
-                  "text": "Apply to a different bookstore.",
-                  "ja": "別の書店に応募する。"
+                  "text": "It costs less and has a bigger kitchen.",
+                  "ja": "家賃が安く、キッチンが広いから。"
                 }
               ],
-              "answer": 2,
-              "explanation": "女性は「コールセンターに週末だけ働けるか聞き、だめなら書店の仕事に」と提案しています。男性もその案に賛成し、メールを送ると言っています。"
+              "answer": 3,
+              "explanation": "女性は、料理好きな男性にはキッチンが大事なこと、毎月200ドル節約できることを理由に、2つ目を勧めています。会社からは2つ目のほうが遠いです。"
             }
           ]
         }
@@ -419,46 +443,46 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "I’m sorry, sir. Your flight to Sapporo will leave two hours late because of strong winds.",
-                  "ja": "申し訳ございません、お客様。強風のため、札幌行きの便は2時間遅れて出発します。"
+                  "text": "Open wide, please. I’ll check the tooth that hurts.",
+                  "ja": "大きく口を開けてください。痛む歯を調べますね。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Two hours? My sister is meeting me at the airport.",
-                  "ja": "2時間ですか？姉が空港で迎えてくれる予定なんです。"
+                  "text": "Is it serious?",
+                  "ja": "ひどいですか。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "You can wait in the lounge. I’ll let you know when boarding starts.",
-                  "ja": "ラウンジでお待ちいただけます。搭乗が始まったらお知らせします。"
+                  "text": "No, it’s not. But you need to brush more carefully, especially at night.",
+                  "ja": "いいえ。でも、特に夜は、もっと丁寧に歯を磨く必要がありますよ。"
                 }
               ],
               "question": {
-                "text": "Why will the man’s flight be late?",
-                "ja": "男性の飛行機はなぜ遅れますか。"
+                "text": "What is the woman’s job?",
+                "ja": "女性の仕事は何ですか。"
               },
               "choices": [
                 {
-                  "text": "maintenance",
-                  "ja": "整備"
+                  "text": "pilot",
+                  "ja": "操縦士"
                 },
                 {
-                  "text": "staffing",
-                  "ja": "人手不足"
+                  "text": "chef",
+                  "ja": "料理人"
                 },
                 {
-                  "text": "weather",
-                  "ja": "天気"
+                  "text": "teacher",
+                  "ja": "教師"
                 },
                 {
-                  "text": "security",
-                  "ja": "保安検査"
+                  "text": "dentist",
+                  "ja": "歯科医"
                 }
               ],
-              "answer": 2,
-              "explanation": "遅れの理由は「強風」です。これを一語でまとめた weather（天気）が正解です。weather という単語は音声には出てきません。"
+              "answer": 3,
+              "explanation": "痛む歯を調べ、歯の磨き方を指導しています。仕事は歯科医（dentist）です。"
             },
             {
               "id": "tue-1-2",
@@ -466,99 +490,93 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "You’ve been coughing all week. Have you seen a doctor?",
-                  "ja": "1週間ずっと咳をしているわね。お医者さんには行った？"
+                  "text": "Did you find your wallet?",
+                  "ja": "財布は見つかった？"
                 },
                 {
                   "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "Not yet. I think it will go away if I drink hot tea and sleep early.",
-                  "ja": "まだよ。温かいお茶を飲んで早く寝れば治ると思って。"
+                  "text": "Yes! It was under the sofa. I was afraid I’d lost all my cards.",
+                  "ja": "ええ！ソファの下にあったの。カードを全部なくしたかと思って心配だったわ。"
                 },
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "Please make an appointment today. It’s better to be safe.",
-                  "ja": "今日、予約を取ってね。念のためにそのほうがいいわ。"
+                  "text": "Good. Now you can stop worrying.",
+                  "ja": "よかった。もう心配しなくていいわね。"
                 }
               ],
               "question": {
-                "text": "How does the first speaker feel about the second speaker’s health?",
-                "ja": "最初の話者は、もう一方の話者の健康についてどう感じていますか。"
+                "text": "How does the second speaker feel now?",
+                "ja": "2番目の話者は今どう感じていますか。"
               },
               "choices": [
                 {
-                  "text": "concerned",
-                  "ja": "心配している"
+                  "text": "furious",
+                  "ja": "激怒している"
                 },
                 {
-                  "text": "amused",
-                  "ja": "面白がっている"
+                  "text": "relieved",
+                  "ja": "ほっとしている"
                 },
                 {
-                  "text": "embarrassed",
-                  "ja": "恥ずかしがっている"
+                  "text": "puzzled",
+                  "ja": "戸惑っている"
                 },
                 {
-                  "text": "confident",
-                  "ja": "自信がある"
+                  "text": "guilty",
+                  "ja": "後ろめたい"
                 }
               ],
-              "answer": 0,
-              "explanation": "1週間続く咳を気にかけ、「念のため今日予約を」と勧めています。心配している様子を表す concerned が正解です。"
+              "answer": 1,
+              "explanation": "なくしたと思った財布が見つかり、不安がなくなりました。その気持ちを表す語は relieved です。"
             },
             {
               "id": "tue-1-3",
               "lines": [
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "Oh, you’re here about the washing machine?",
-                  "ja": "ああ、洗濯機の件でいらしたのですか。"
-                },
-                {
-                  "speaker": "Man",
+                  "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Yes. The repair company sent me. I’ll check the pump, but I may need to order a new part.",
-                  "ja": "はい。修理会社から来ました。ポンプを確認しますが、新しい部品を注文する必要があるかもしれません。"
+                  "text": "The forecast says heavy rain this afternoon.",
+                  "ja": "予報では、午後は大雨だって。"
                 },
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "How long will that take?",
-                  "ja": "どのくらいかかりますか。"
-                },
-                {
-                  "speaker": "Man",
+                  "speaker": "Man 2",
                   "gender": "male",
-                  "text": "If I need one, I’ll come back on Thursday with it.",
-                  "ja": "必要なら、木曜日に部品を持ってまた来ます。"
+                  "text": "I keep a spare one in my car. You can borrow it.",
+                  "ja": "車に予備を1本置いてあるよ。借りていいよ。"
+                },
+                {
+                  "speaker": "Man 1",
+                  "gender": "male",
+                  "text": "Thanks. Otherwise I’d get completely wet.",
+                  "ja": "ありがとう。なかったらずぶぬれになるところだった。"
                 }
               ],
               "question": {
-                "text": "What is the man’s job?",
-                "ja": "男性の仕事は何ですか。"
+                "text": "What does the first speaker need?",
+                "ja": "最初の話者は何を必要としていますか。"
               },
               "choices": [
                 {
-                  "text": "landlord",
-                  "ja": "大家"
+                  "text": "umbrella",
+                  "ja": "傘"
                 },
                 {
-                  "text": "technician",
-                  "ja": "技術者"
+                  "text": "flashlight",
+                  "ja": "懐中電灯"
                 },
                 {
-                  "text": "cashier",
-                  "ja": "レジ係"
+                  "text": "dictionary",
+                  "ja": "辞書"
                 },
                 {
-                  "text": "driver",
-                  "ja": "運転手"
+                  "text": "map",
+                  "ja": "地図"
                 }
               ],
-              "answer": 1,
-              "explanation": "修理会社から来て、洗濯機のポンプを調べ、部品を注文すると言っています。この仕事を表す語は technician（技術者）です。"
+              "answer": 0,
+              "explanation": "大雨の予報で、ぬれないために借りるものは傘（umbrella）です。この単語は音声には出てきません。"
             }
           ]
         },
@@ -571,143 +589,137 @@ window.LISTENING_DATA = {
               "id": "tue-2-1",
               "lines": [
                 {
-                  "speaker": "Man 1",
+                  "speaker": "Man",
                   "gender": "male",
-                  "text": "Where’s the key to the music room? Practice starts in ten minutes.",
-                  "ja": "音楽室の鍵はどこ？練習は10分後に始まるよ。"
+                  "text": "I need a birthday gift for my mother. I can’t decide between a scarf and a cooking class.",
+                  "ja": "母への誕生日プレゼントが必要なんだ。マフラーか料理教室かで迷っていて。"
                 },
                 {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "I thought you had it. Mr. Ito gave it to you on Monday.",
-                  "ja": "君が持っているんだと思っていた。伊藤先生が月曜日に君に渡したよね。"
+                  "speaker": "Woman",
+                  "gender": "female",
+                  "text": "How old is she?",
+                  "ja": "お母さんはおいくつ？"
                 },
                 {
-                  "speaker": "Man 1",
+                  "speaker": "Man",
                   "gender": "male",
-                  "text": "He did, but I think I left it in my jacket, and the jacket is at home.",
-                  "ja": "そうなんだけど、上着に入れたままで、その上着は家にあると思う。"
+                  "text": "Sixty-five. She loves cooking, but she already has a lot of kitchen things.",
+                  "ja": "65歳。料理が好きだけど、台所用品はもうたくさん持っているんだ。"
                 },
                 {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "How long would it take to go and get it?",
-                  "ja": "取りに行ったらどのくらいかかる？"
+                  "speaker": "Woman",
+                  "gender": "female",
+                  "text": "Then maybe the class. She could learn something new.",
+                  "ja": "それなら教室がいいかも。新しいことを学べるわ。"
                 },
                 {
-                  "speaker": "Man 1",
+                  "speaker": "Man",
                   "gender": "male",
-                  "text": "About twenty minutes by bike, so I’d be late.",
-                  "ja": "自転車で20分くらいだから、遅れてしまうよ。"
+                  "text": "True, but the class costs eighty dollars, and the scarf is only thirty.",
+                  "ja": "確かに。でも教室は80ドルで、マフラーは30ドルだけなんだ。"
                 },
                 {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "Let’s ask the office instead. They keep a spare key for emergencies.",
-                  "ja": "かわりに事務室に聞こう。緊急用の予備の鍵を持っているよ。"
+                  "speaker": "Woman",
+                  "gender": "female",
+                  "text": "People often remember experiences longer than things. Why not book the class and add a small card?",
+                  "ja": "人は、物より体験のほうを長く覚えているものよ。教室を予約して、小さなカードを添えたら？"
                 },
                 {
-                  "speaker": "Man 1",
+                  "speaker": "Man",
                   "gender": "male",
-                  "text": "Good thinking. I’ll go now.",
-                  "ja": "いい考えだね。今から行ってくる。"
+                  "text": "You’re right. I’ll book it this evening.",
+                  "ja": "そうだね。今夜、予約するよ。"
                 }
               ],
               "question": {
-                "text": "What will the first speaker do next?",
-                "ja": "最初の話者は次に何をしますか。"
+                "text": "What will the man probably do?",
+                "ja": "男性はおそらく何をしますか。"
               },
               "choices": [
                 {
-                  "text": "Ride home to get the jacket.",
-                  "ja": "上着を取りに自転車で家へ戻る。"
+                  "text": "Buy a scarf for his mother.",
+                  "ja": "母にマフラーを買う。"
                 },
                 {
-                  "text": "Call a teacher about the practice.",
-                  "ja": "練習について先生に電話する。"
+                  "text": "Sign up for a class himself.",
+                  "ja": "自分で教室に申し込む。"
                 },
                 {
-                  "text": "Cancel today’s practice.",
-                  "ja": "今日の練習を中止する。"
+                  "text": "Reserve a cooking class for his mother.",
+                  "ja": "母のために料理教室を予約する。"
                 },
                 {
-                  "text": "Ask the office for another key.",
-                  "ja": "事務室に別の鍵をお願いする。"
+                  "text": "Buy more kitchen tools for her.",
+                  "ja": "母に台所用品をもっと買う。"
                 }
               ],
-              "answer": 3,
-              "explanation": "自転車で家に戻ると20分かかるので、もう一方の話者が「事務室に予備の鍵を借りよう」と提案し、最初の話者が「今から行く」と答えています。"
+              "answer": 2,
+              "explanation": "女性が体験のほうが長く記憶に残ると言い、料理教室の予約を勧めました。男性は「今夜予約する」と答えています。"
             },
             {
               "id": "tue-2-2",
               "lines": [
                 {
-                  "speaker": "Man",
+                  "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Hello, I’m calling about the airport shuttle. I’d like to book a ride for Saturday morning.",
-                  "ja": "もしもし、空港シャトルの件でお電話しました。土曜の朝の便を予約したいのですが。"
+                  "text": "The printer is jammed again, and the client will be here in twenty minutes.",
+                  "ja": "プリンターがまた詰まった。取引先があと20分で来るのに。"
                 },
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "Certainly. What time does your flight leave?",
-                  "ja": "かしこまりました。飛行機は何時に出ますか。"
-                },
-                {
-                  "speaker": "Man",
+                  "speaker": "Man 2",
                   "gender": "male",
-                  "text": "At ten forty. I’m staying near Central Park.",
-                  "ja": "10時40分です。セントラルパークの近くに泊まっています。"
+                  "text": "Did you try opening the back cover? Paper often gets stuck there.",
+                  "ja": "後ろのカバーを開けてみた？紙はよくそこで詰まるよ。"
                 },
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "Then I recommend the seven o’clock shuttle. The trip takes about fifty minutes, and traffic is heavy on Saturdays.",
-                  "ja": "それでしたら7時のシャトルをお勧めします。所要時間は約50分で、土曜は道が混みます。"
-                },
-                {
-                  "speaker": "Man",
+                  "speaker": "Man 1",
                   "gender": "male",
-                  "text": "That’s earlier than I expected. Is there a later one?",
-                  "ja": "思ったより早いですね。もっと遅いのはありますか。"
+                  "text": "I did, but the paper tore, and some pieces are still inside.",
+                  "ja": "やったけど、紙が破れて、かけらがまだ中に残っているんだ。"
                 },
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "The eight o’clock is possible, but the airport will be crowded, and you may have to hurry.",
-                  "ja": "8時のでも可能ですが、空港が混んでいて、急ぐことになるかもしれません。"
-                },
-                {
-                  "speaker": "Man",
+                  "speaker": "Man 2",
                   "gender": "male",
-                  "text": "I’ll take the seven o’clock one, then.",
-                  "ja": "では、7時のにします。"
+                  "text": "Then don’t pull harder. Let’s use the printer on the second floor. I’ll carry the files.",
+                  "ja": "それなら無理に引っ張らないで。2階のプリンターを使おう。ファイルは僕が持っていくよ。"
+                },
+                {
+                  "speaker": "Man 1",
+                  "gender": "male",
+                  "text": "Good idea. I’ll tell the manager that the machine needs repair.",
+                  "ja": "いい考えだ。部長に、この機械は修理が必要だと伝えておくよ。"
+                },
+                {
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "Please do. It’s the third time this month.",
+                  "ja": "そうして。今月3回目だから。"
                 }
               ],
               "question": {
-                "text": "Why does the man choose the seven o’clock shuttle?",
-                "ja": "男性はなぜ7時のシャトルを選びますか。"
+                "text": "What does the second speaker suggest?",
+                "ja": "2番目の話者は何を提案していますか。"
               },
               "choices": [
                 {
-                  "text": "It is cheaper than the later one.",
-                  "ja": "遅いほうより安いから。"
+                  "text": "Pulling out the torn paper.",
+                  "ja": "破れた紙を引き抜くこと。"
                 },
                 {
-                  "text": "He wants to avoid hurrying at the airport.",
-                  "ja": "空港で急ぎたくないから。"
+                  "text": "Using a printer on another floor.",
+                  "ja": "別の階のプリンターを使うこと。"
                 },
                 {
-                  "text": "His hotel is far from the airport.",
-                  "ja": "ホテルが空港から遠いから。"
+                  "text": "Asking the client to come later.",
+                  "ja": "取引先に遅れて来てもらうこと。"
                 },
                 {
-                  "text": "The later shuttle is full.",
-                  "ja": "遅いほうのシャトルは満席だから。"
+                  "text": "Buying a new printer.",
+                  "ja": "新しいプリンターを買うこと。"
                 }
               ],
               "answer": 1,
-              "explanation": "8時のシャトルでも可能ですが、空港が混んで急ぐことになるかもしれないと言われ、余裕を持てる7時のほうを選んでいます。料金や満席の話は出ていません。"
+              "explanation": "紙が破れて取れないので、2番目の話者は「無理に引っ張らず、2階のプリンターを使おう」と提案しています。"
             }
           ]
         },
@@ -721,35 +733,35 @@ window.LISTENING_DATA = {
               "lines": [
                 {
                   "speaker": "Teacher",
-                  "gender": "male",
-                  "text": "Today I’d like to explain how we will make recycled paper in art class next week. First, we will collect used paper from the school offices and tear it into small pieces. Then we will soak the pieces in warm water overnight. The next day, you will mix them into a soft pulp and spread it thinly on a screen. Because the paper is wet, it must dry for two days before you can write on it. Some of you may want to add dried flowers for decoration, and that is fine. However, please do not add anything thick, because the paper might crack. Finally, please bring an old towel on Monday. We will use it to press out the water.",
-                  "ja": "今日は、来週の美術の授業で再生紙をどう作るかを説明します。まず、学校の事務室から出た使用済みの紙を集め、小さくちぎります。次に、そのかけらをぬるま湯に一晩つけます。翌日、それを混ぜて柔らかいパルプにし、網の上に薄く広げます。紙は濡れているので、字を書けるようになるまで2日間乾かす必要があります。飾りとして押し花を加えたい人もいるでしょう。それは構いません。ただし、紙が割れるかもしれないので、厚みのあるものは入れないでください。最後に、月曜日には古いタオルを持ってきてください。水を押し出すのに使います。"
+                  "gender": "female",
+                  "text": "Today I’d like to give you three tips for next week’s presentations. First, keep your slides simple. Use no more than five lines on each slide, and choose large letters so that the people in the back can read them. Second, practice out loud at least twice. Many students only read their notes silently, and then they are surprised when the speech takes longer than planned. Time yourselves, because every presentation must be between four and five minutes. Third, look at your audience. If you read from the paper the whole time, the class will lose interest. Finally, please send me your slides by Sunday night, so I can fix any technical problems before class on Monday.",
+                  "ja": "今日は、来週の発表のための3つのコツをお話しします。1つ目は、スライドを簡単にすることです。1枚につき5行までにして、後ろの人も読めるように大きな文字を選んでください。2つ目は、少なくとも2回は声に出して練習することです。多くの生徒は原稿を黙読するだけで、あとで、話が予定より長くかかって驚きます。発表は4分から5分の間でなければならないので、時間を計ってください。3つ目は、聞き手を見ることです。ずっと紙を読んでいると、クラスは興味を失います。最後に、月曜日の授業の前に技術的な問題を直せるよう、日曜の夜までにスライドを私に送ってください。"
                 }
               ],
               "question": {
-                "text": "Why does the teacher say students should not add anything thick?",
-                "ja": "先生はなぜ、厚みのあるものを加えてはいけないと言っていますか。"
+                "text": "Why does the teacher recommend practicing out loud?",
+                "ja": "先生はなぜ、声に出して練習することを勧めていますか。"
               },
               "choices": [
                 {
-                  "text": "The paper might crack.",
-                  "ja": "紙が割れるかもしれないから。"
+                  "text": "The slides will be easier to read.",
+                  "ja": "スライドが読みやすくなるから。"
                 },
                 {
-                  "text": "The pulp would not become soft.",
-                  "ja": "パルプが柔らかくならないから。"
+                  "text": "The class will ask fewer questions.",
+                  "ja": "クラスからの質問が減るから。"
                 },
                 {
-                  "text": "The screen could break.",
-                  "ja": "網が壊れるかもしれないから。"
+                  "text": "Students can send their slides earlier.",
+                  "ja": "スライドを早く送れるから。"
                 },
                 {
-                  "text": "The paper would need more water.",
-                  "ja": "紙にもっと水が必要になるから。"
+                  "text": "Speeches often take longer than students expect.",
+                  "ja": "話すのに、思ったより時間がかかることが多いから。"
                 }
               ],
-              "answer": 0,
-              "explanation": "先生は「紙が割れるかもしれないので、厚みのあるものは入れないで」と言っています。"
+              "answer": 3,
+              "explanation": "黙読だけだと、実際に話したときに予定より長くかかって驚くので、声に出して練習するよう勧めています。"
             },
             {
               "id": "tue-3-2",
@@ -757,34 +769,34 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Announcer",
                   "gender": "female",
-                  "text": "Attention, passengers of Blue Bay Ferry. Because of rough seas, all ferries to Tsuki Island before noon tomorrow have been canceled. The first ferry will leave at twelve thirty if the weather improves. Passengers who already have tickets do not need to do anything, because they can use them on any ferry within the next thirty days. Those who prefer not to travel may receive a full refund at the ticket office, but the office closes at six o’clock tonight. For updates, please check our website or call the number on your ticket. We are very sorry for the trouble this causes, and we thank you for your understanding.",
-                  "ja": "ブルーベイ・フェリーをご利用の皆さまにお知らせします。海が荒れているため、明日の正午より前の月島行きのフェリーはすべて欠航となりました。天候が回復すれば、最初の便は12時30分に出発します。すでにチケットをお持ちの方は、何もする必要はありません。今後30日以内であればどの便でもお使いいただけます。旅行をおやめになる方は、窓口で全額の払い戻しを受けられますが、窓口は今夜6時に閉まります。最新情報はウェブサイトをご確認いただくか、チケットに記載の番号へお電話ください。ご迷惑をおかけして申し訳ございません。ご理解に感謝いたします。"
+                  "text": "Attention, shoppers. Thank you for visiting Harlow Department Store. During the holiday season, we will stay open until ten o’clock every night, two hours longer than usual. To help you with your gift shopping, our free gift-wrapping service has moved to the fourth floor, next to the toy department. If you bring your receipt, the wrapping takes about ten minutes. Customers who spend more than one hundred dollars today will receive a coupon for twenty dollars off, which can be used until the end of the month. Please remember that the coupon cannot be used on items that are already reduced. Thank you, and we hope you enjoy your shopping.",
+                  "ja": "お買い物中の皆さまにお知らせします。ハーロー百貨店にご来店ありがとうございます。ホリデーシーズン中は、毎晩10時まで、いつもより2時間長く営業します。プレゼント選びをお手伝いするため、無料のギフト包装サービスは4階のおもちゃ売り場の隣に移りました。レシートをお持ちいただければ、包装には約10分かかります。本日100ドルを超えてお買い物をされたお客様には、20ドル引きのクーポンをお渡しします。月末まで使えます。クーポンは、すでに値下げされた商品には使えませんのでご注意ください。ご来店ありがとうございます。お買い物をお楽しみください。"
                 }
               ],
               "question": {
-                "text": "What should passengers do if they want a refund?",
-                "ja": "払い戻しを希望する乗客はどうすべきですか。"
+                "text": "Where can customers get their gifts wrapped?",
+                "ja": "お客様はどこでプレゼントを包装してもらえますか。"
               },
               "choices": [
                 {
-                  "text": "Call the number on their ticket tomorrow morning.",
-                  "ja": "明日の朝、チケットに記載の番号へ電話する。"
+                  "text": "On the fourth floor.",
+                  "ja": "4階。"
                 },
                 {
-                  "text": "Check the website for new tickets.",
-                  "ja": "新しいチケットについてウェブサイトを確認する。"
+                  "text": "Near the main entrance.",
+                  "ja": "正面入口の近く。"
                 },
                 {
-                  "text": "Go to the ticket office before six tonight.",
-                  "ja": "今夜6時までに窓口へ行く。"
+                  "text": "At the customer service desk.",
+                  "ja": "お客様サービスカウンター。"
                 },
                 {
-                  "text": "Wait for the twelve thirty ferry.",
-                  "ja": "12時30分の便を待つ。"
+                  "text": "On the tenth floor.",
+                  "ja": "10階。"
                 }
               ],
-              "answer": 2,
-              "explanation": "払い戻しは窓口で受けられますが、窓口は今夜6時に閉まります。電話やウェブサイトは最新情報の確認のためのものです。"
+              "answer": 0,
+              "explanation": "無料のギフト包装は、4階のおもちゃ売り場の隣に移りました。"
             }
           ]
         }
@@ -807,46 +819,46 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Take one tablet after each meal, and don’t drink coffee with it.",
-                  "ja": "毎食後に錠剤を1錠飲んでください。コーヒーと一緒に飲まないでくださいね。"
+                  "text": "I can’t log in. The screen says my code is wrong.",
+                  "ja": "ログインできないの。画面に、コードが違うと出るのよ。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Thanks. Could I also get a receipt for my insurance?",
-                  "ja": "ありがとう。保険のために領収書ももらえますか。"
+                  "text": "Did you change it recently?",
+                  "ja": "最近、変えた？"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Of course. Just a moment.",
-                  "ja": "もちろんです。少々お待ちください。"
+                  "text": "Yes, last week, and now I can’t remember the new one.",
+                  "ja": "ええ、先週変えて、新しいのが思い出せないの。"
                 }
               ],
               "question": {
-                "text": "Where are the speakers?",
-                "ja": "2人はどこにいますか。"
+                "text": "What did the woman forget?",
+                "ja": "女性は何を忘れましたか。"
               },
               "choices": [
                 {
-                  "text": "pharmacy",
-                  "ja": "薬局"
+                  "text": "birthday",
+                  "ja": "誕生日"
                 },
                 {
-                  "text": "bakery",
-                  "ja": "パン屋"
+                  "text": "password",
+                  "ja": "パスワード"
                 },
                 {
-                  "text": "stadium",
-                  "ja": "競技場"
+                  "text": "nickname",
+                  "ja": "ニックネーム"
                 },
                 {
-                  "text": "bank",
-                  "ja": "銀行"
+                  "text": "license",
+                  "ja": "免許証"
                 }
               ],
-              "answer": 0,
-              "explanation": "薬の飲み方を説明する場面で、保険のための領収書も頼んでいます。薬局（pharmacy）にいるとわかります。"
+              "answer": 1,
+              "explanation": "ログインに使うコードを変えたあと、新しいものを思い出せないと言っています。忘れたのはパスワード（password）です。"
             },
             {
               "id": "wed-1-2",
@@ -854,93 +866,93 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "You look worried. Is something wrong?",
-                  "ja": "心配そうな顔ね。何かあったの？"
+                  "text": "Guess what! I got tickets to the concert on Saturday!",
+                  "ja": "聞いて！土曜のコンサートのチケットが取れたの！"
                 },
                 {
                   "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "My phone is dead, and I forgot to bring the cable. Do you have one I can use?",
-                  "ja": "携帯の電池が切れて、ケーブルも忘れたの。使えるのを持っている？"
+                  "text": "No way! I’ve wanted to see them for years.",
+                  "ja": "うそ！何年も前から見たかったの。"
                 },
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "Sure. I think there’s one in my bag.",
-                  "ja": "ええ。かばんに入っていると思うわ。"
+                  "text": "Come with me! I have an extra ticket.",
+                  "ja": "一緒に行こう！チケットがもう1枚あるの。"
                 }
               ],
               "question": {
-                "text": "What does the second speaker need?",
-                "ja": "2番目の話者は何を必要としていますか。"
+                "text": "How does the second speaker feel?",
+                "ja": "2番目の話者はどう感じていますか。"
               },
               "choices": [
                 {
-                  "text": "umbrella",
-                  "ja": "傘"
+                  "text": "annoyed",
+                  "ja": "いらだっている"
                 },
                 {
-                  "text": "calculator",
-                  "ja": "電卓"
+                  "text": "confused",
+                  "ja": "混乱している"
                 },
                 {
-                  "text": "charger",
-                  "ja": "充電器"
+                  "text": "exhausted",
+                  "ja": "疲れ切っている"
                 },
                 {
-                  "text": "notebook",
-                  "ja": "ノート"
+                  "text": "thrilled",
+                  "ja": "わくわくしている"
                 }
               ],
-              "answer": 2,
-              "explanation": "電池が切れた携帯のためにケーブルを借りたがっています。必要なのは充電器（charger）です。charger は音声には出てきません。"
+              "answer": 3,
+              "explanation": "「うそ！何年も前から見たかった」と喜んでいます。その気持ちを表す語は thrilled です。"
             },
             {
               "id": "wed-1-3",
               "lines": [
                 {
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "I need a new desk and a bookshelf for my room.",
+                  "ja": "部屋用に新しい机と本棚が必要なんです。"
+                },
+                {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Did you enjoy your trip to Kyoto?",
-                  "ja": "京都旅行は楽しかった？"
+                  "text": "We have a sale on both this week. The oak ones are our best sellers.",
+                  "ja": "今週はどちらもセール中です。オーク材のものが一番人気です。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Yes, it was wonderful, but I walked so much that my legs still hurt.",
-                  "ja": "うん、素晴らしかったよ。でも歩きすぎて、まだ足が痛いんだ。"
-                },
-                {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "You should rest this weekend.",
-                  "ja": "今週末は休んだほうがいいわね。"
+                  "text": "Great. Can you deliver them on Sunday?",
+                  "ja": "いいですね。日曜日に配達してもらえますか。"
                 }
               ],
               "question": {
-                "text": "How does the man’s body feel now?",
-                "ja": "男性の体は今どんな感じですか。"
+                "text": "What is the man buying?",
+                "ja": "男性は何を買おうとしていますか。"
               },
               "choices": [
                 {
-                  "text": "cold",
-                  "ja": "寒い"
+                  "text": "clothing",
+                  "ja": "衣類"
                 },
                 {
-                  "text": "hungry",
-                  "ja": "空腹だ"
+                  "text": "toys",
+                  "ja": "おもちゃ"
                 },
                 {
-                  "text": "dizzy",
-                  "ja": "めまいがする"
+                  "text": "furniture",
+                  "ja": "家具"
                 },
                 {
-                  "text": "sore",
-                  "ja": "痛む"
+                  "text": "vegetables",
+                  "ja": "野菜"
                 }
               ],
-              "answer": 3,
-              "explanation": "歩きすぎて足がまだ痛むと言っています。その状態を表すのは sore（痛む）です。"
+              "answer": 2,
+              "explanation": "机と本棚をまとめて表す語は furniture（家具）です。この単語は音声には出てきません。"
             }
           ]
         },
@@ -953,125 +965,143 @@ window.LISTENING_DATA = {
               "id": "wed-2-1",
               "lines": [
                 {
-                  "speaker": "Woman",
+                  "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "I’ve been waking up at night lately, and I feel tired all day.",
-                  "ja": "最近、夜中に目が覚めて、一日中だるいの。"
+                  "text": "I’ve decided to start running every morning, but my knees hurt after two days.",
+                  "ja": "毎朝走ることにしたんだけど、2日で膝が痛くなったの。"
                 },
                 {
-                  "speaker": "Man",
-                  "gender": "male",
-                  "text": "Do you drink coffee in the evening?",
-                  "ja": "夜にコーヒーを飲む？"
-                },
-                {
-                  "speaker": "Woman",
+                  "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "Only one cup after dinner.",
-                  "ja": "夕食後に1杯だけよ。"
+                  "text": "What kind of shoes are you wearing?",
+                  "ja": "どんな靴を履いているの？"
                 },
                 {
-                  "speaker": "Man",
-                  "gender": "male",
-                  "text": "That could be the reason. Caffeine stays in your body for many hours. Try warm milk or water instead for a week.",
-                  "ja": "それが原因かもしれないよ。カフェインは何時間も体に残るんだ。1週間、かわりに温かい牛乳か水を飲んでみて。"
-                },
-                {
-                  "speaker": "Woman",
+                  "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "I’ll try that. Should I also see a doctor?",
-                  "ja": "やってみるわ。お医者さんにも行ったほうがいい？"
+                  "text": "My old sneakers. I’ve had them for five years.",
+                  "ja": "古いスニーカーよ。5年使っているの。"
                 },
                 {
-                  "speaker": "Man",
-                  "gender": "male",
-                  "text": "If it doesn’t get better after two weeks, yes.",
-                  "ja": "2週間たってもよくならなければ、行ったほうがいいね。"
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "That could be the problem. The soft part wears out, and your knees take the shock. You should buy proper running shoes.",
+                  "ja": "それが原因かもね。やわらかい部分がすり減って、膝に衝撃がかかるの。ちゃんとしたランニングシューズを買ったほうがいいわ。"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "They’re expensive, though. Maybe I should wait until the sale in January.",
+                  "ja": "でも高いのよね。1月のセールまで待ったほうがいいかな。"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "Don’t wait. Go to the store near the station, and ask them to measure your feet.",
+                  "ja": "待たないで。駅の近くの店に行って、足のサイズを測ってもらって。"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Okay. I’ll go this weekend.",
+                  "ja": "わかった。今週末に行くわ。"
                 }
               ],
               "question": {
-                "text": "What does the man suggest the woman do first?",
-                "ja": "男性は女性にまず何をするよう勧めていますか。"
+                "text": "What does the second speaker advise the first speaker to do?",
+                "ja": "2番目の話者は最初の話者に何をするよう助言していますか。"
               },
               "choices": [
                 {
-                  "text": "See a doctor right away.",
-                  "ja": "すぐに医者にかかる。"
+                  "text": "Buy running shoes that fit properly.",
+                  "ja": "足に合うランニングシューズを買う。"
                 },
                 {
-                  "text": "Stop drinking coffee after dinner.",
-                  "ja": "夕食後にコーヒーを飲むのをやめる。"
+                  "text": "Stop running for a month.",
+                  "ja": "1か月間、走るのをやめる。"
                 },
                 {
-                  "text": "Sleep longer in the morning.",
-                  "ja": "朝、長く寝る。"
+                  "text": "Wait for the January sale.",
+                  "ja": "1月のセールを待つ。"
                 },
                 {
-                  "text": "Exercise before bed.",
-                  "ja": "寝る前に運動する。"
+                  "text": "Run only on weekends.",
+                  "ja": "週末だけ走る。"
                 }
               ],
-              "answer": 1,
-              "explanation": "男性はカフェインが原因かもしれないと考え、まず1週間、夜のコーヒーをやめるよう勧めています。医者に行くのは2週間たってもよくならない場合です。"
+              "answer": 0,
+              "explanation": "古い靴が膝の痛みの原因かもしれないと言い、「待たずに、足を測ってもらってちゃんとした靴を買って」と勧めています。"
             },
             {
               "id": "wed-2-2",
               "lines": [
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Excuse me. Someone keeps parking in front of my driveway, and I can’t get my car out.",
-                  "ja": "ちょっと聞いて。誰かがうちの車道の前にいつも車を止めていて、車が出せないの。"
+                  "text": "Hello. Thank you for calling the community center market office.",
+                  "ja": "お電話ありがとうございます。コミュニティセンター・マーケット事務所です。"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "I think it’s the new neighbor in the yellow house. Have you spoken to them?",
-                  "ja": "黄色い家の新しい隣人だと思うわ。話してみた？"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Hi. I’d like to volunteer on market day. Do you still need help?",
+                  "ja": "こんにちは。マーケットの日にボランティアをしたいのですが、まだ人手は必要ですか。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Not yet. I don’t want to start an argument.",
-                  "ja": "まだよ。言い争いにはしたくなくて。"
+                  "text": "Yes. We need people to set up tables and to guide visitors. Which would you prefer?",
+                  "ja": "はい。テーブルを設置する人と、来場者を案内する人が必要です。どちらがよいですか。"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "Why not leave a polite note on the windshield first? Most people don’t realize it’s a problem.",
-                  "ja": "まず、フロントガラスに丁寧なメモを置いたら？たいていの人は迷惑だと気づいていないのよ。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "I’d rather guide visitors. I speak some Chinese and Korean.",
+                  "ja": "来場者の案内のほうがいいです。中国語と韓国語を少し話せます。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Good idea. If it happens again, I’ll call the building manager.",
-                  "ja": "いい考えね。もしまたあったら、管理人に電話するわ。"
+                  "text": "That’s wonderful. Many of our visitors come from abroad. The shift runs from ten to two. Can you come at nine thirty for a short meeting?",
+                  "ja": "それは助かります。来場者の多くは海外から来ます。シフトは10時から2時までです。短い打ち合わせのため、9時30分に来られますか。"
+                },
+                {
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Sure. Should I bring anything?",
+                  "ja": "はい。何か持っていくものはありますか。"
+                },
+                {
+                  "speaker": "Woman",
+                  "gender": "female",
+                  "text": "Just wear comfortable shoes. We’ll give you a vest with the market’s name.",
+                  "ja": "歩きやすい靴でお越しください。マーケット名の入ったベストをお渡しします。"
                 }
               ],
               "question": {
-                "text": "What does the second speaker suggest?",
-                "ja": "2番目の話者は何を提案していますか。"
+                "text": "Why does the woman think the man will be a good guide?",
+                "ja": "女性はなぜ、男性が良い案内係になると考えていますか。"
               },
               "choices": [
                 {
-                  "text": "Leaving a polite note on the car.",
-                  "ja": "車に丁寧なメモを残すこと。"
+                  "text": "He has worked at the market before.",
+                  "ja": "以前マーケットで働いたことがあるから。"
                 },
                 {
-                  "text": "Calling the building manager now.",
-                  "ja": "今すぐ管理人に電話すること。"
+                  "text": "He lives near the community center.",
+                  "ja": "コミュニティセンターの近くに住んでいるから。"
                 },
                 {
-                  "text": "Parking in a different place.",
-                  "ja": "別の場所に車を止めること。"
+                  "text": "He can speak some foreign languages.",
+                  "ja": "外国語を少し話せるから。"
                 },
                 {
-                  "text": "Speaking to the neighbor’s landlord.",
-                  "ja": "隣人の大家に話すこと。"
+                  "text": "He can work all day.",
+                  "ja": "一日中働けるから。"
                 }
               ],
-              "answer": 0,
-              "explanation": "2番目の話者は、まずフロントガラスに丁寧なメモを置くことを提案しています。管理人に電話するのは、また起きたときに最初の話者が考えていることです。"
+              "answer": 2,
+              "explanation": "男性が中国語と韓国語を話せ、海外からの来場者が多いので、案内係に向いていると女性は言っています。"
             }
           ]
         },
@@ -1086,117 +1116,111 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Hi, I joined the gym last month, but I’m not seeing any change. Could you give me some advice?",
-                  "ja": "こんにちは。先月ジムに入会したのですが、変化が見られません。アドバイスをいただけますか。"
+                  "text": "Do you have a minute? I checked our schedule for the Nagoya trip on Thursday, and there’s a problem.",
+                  "ja": "ちょっといいですか。木曜の名古屋出張の予定を確認したら、問題があって。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Sure. How many times a week do you come?",
-                  "ja": "もちろん。週に何回来ていますか。"
+                  "text": "What kind of problem?",
+                  "ja": "どんな問題？"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Four times. I run on the machine for an hour each time.",
-                  "ja": "4回です。毎回1時間、マシンで走っています。"
+                  "text": "The client meeting is from three to four thirty. The last train home leaves at five, and the station is twenty minutes away by taxi.",
+                  "ja": "取引先との会議は3時から4時30分です。帰りの最終の列車は5時で、駅はタクシーで20分かかります。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "That’s a lot. What do you eat before you exercise?",
-                  "ja": "かなり多いですね。運動の前には何を食べていますか。"
+                  "text": "That’s too tight. If the meeting runs late, we’ll miss it.",
+                  "ja": "それは厳しいね。会議が長引いたら、乗り遅れるよ。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Usually nothing. I’m in a hurry in the morning.",
-                  "ja": "たいてい何も。朝は急いでいるので。"
+                  "text": "I thought so, too. We could stay overnight, but the company only pays for hotels on trips longer than two days.",
+                  "ja": "私もそう思いました。泊まることもできますが、会社が宿泊費を出すのは2日より長い出張だけなんです。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "That might be the problem. Your body needs energy, and without it you may get tired too quickly.",
-                  "ja": "それが問題かもしれません。体にはエネルギーが必要で、それがないとすぐに疲れてしまいます。"
+                  "text": "Then why don’t we ask the client to start an hour earlier? We’d have plenty of time.",
+                  "ja": "それなら、取引先に1時間早く始めてもらえないか頼もうよ。時間に十分余裕ができる。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "I never thought about that.",
-                  "ja": "考えたこともありませんでした。"
+                  "text": "Good idea. I’ll send an email now. If they say no, I’ll ask our manager about the hotel.",
+                  "ja": "いい考えですね。今、メールを送ります。だめなら、ホテルのことを部長に聞きます。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Try a banana or some yogurt thirty minutes before. Also, I’d reduce your running to forty minutes and add some weight training twice a week.",
-                  "ja": "30分前にバナナかヨーグルトを食べてみてください。それと、走るのは40分に減らして、週に2回筋力トレーニングを加えるのがよいでしょう。"
-                },
-                {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "Okay. I’ll start with the banana tomorrow.",
-                  "ja": "わかりました。明日、バナナから始めます。"
+                  "text": "Perfect. Let me know what they say.",
+                  "ja": "完璧だ。返事を教えてね。"
                 }
               ],
               "question": {
-                "text": "What does the man advise the woman to do?",
-                "ja": "男性は女性に何をするよう助言していますか。"
+                "text": "What will the woman do next?",
+                "ja": "女性は次に何をしますか。"
               },
               "choices": [
                 {
-                  "text": "Come to the gym every day.",
-                  "ja": "毎日ジムに来る。"
+                  "text": "Reserve a hotel in Nagoya.",
+                  "ja": "名古屋のホテルを予約する。"
                 },
                 {
-                  "text": "Run for a longer time.",
-                  "ja": "もっと長く走る。"
+                  "text": "Email the client about an earlier start.",
+                  "ja": "取引先に、開始を早めるようメールする。"
                 },
                 {
-                  "text": "Skip breakfast to lose weight.",
-                  "ja": "体重を減らすため朝食を抜く。"
+                  "text": "Buy tickets for a later train.",
+                  "ja": "もっと遅い列車の切符を買う。"
                 },
                 {
-                  "text": "Eat a light snack before exercising.",
-                  "ja": "運動の前に軽い食べ物を取る。"
+                  "text": "Ask the manager for a taxi.",
+                  "ja": "部長にタクシーを頼む。"
                 }
               ],
-              "answer": 3,
-              "explanation": "男性は、何も食べずに運動すると疲れやすいと指摘し、30分前にバナナやヨーグルトを食べるよう勧めています。走る時間は逆に減らすよう言っています。"
+              "answer": 1,
+              "explanation": "男性の「1時間早く始めてもらう」という案に女性が賛成し、「今、メールを送る」と言っています。ホテルのことは、断られた場合に部長に聞くと言っています。"
             },
             {
               "id": "wed-3-2",
               "lines": [
                 {
-                  "speaker": "Store Announcer",
+                  "speaker": "Announcer",
                   "gender": "male",
-                  "text": "Attention, shoppers. Welcome to Maple Market. This weekend only, members of our rewards program will earn double points on every purchase over twenty dollars. If you are not yet a member, you can sign up at the customer service desk near the entrance. It takes only two minutes. Also, starting Monday, plastic bags will no longer be given out at any of our registers. Please bring your own bag, or buy a sturdy paper bag for ten cents. In addition, we have just opened a new bread counter at the back of the store, and all bread is half price until five o’clock today. Thank you for shopping with us.",
-                  "ja": "お買い物中の皆さまにお知らせします。メープル・マーケットへようこそ。今週末限り、会員プログラムの会員の方は、20ドルを超えるお買い物でポイントが2倍になります。まだ会員でない方は、入口近くのお客様サービスカウンターでお申し込みいただけます。所要時間はわずか2分です。また、月曜日から、すべてのレジでレジ袋の配布を終了します。ご自分のバッグをお持ちいただくか、丈夫な紙袋を10セントでお買い求めください。さらに、店の奥に新しいパンのコーナーが開店しました。本日は5時まで、すべてのパンが半額です。ご来店ありがとうございます。"
+                  "text": "Hello, everyone. This is a reminder about the free flu shots for employees. They will be given in the meeting room on the third floor on Tuesday and Wednesday of next week, between ten and four. You don’t need to make an appointment, but please bring your employee card. The shot takes only a few minutes, but we ask you to stay in the room for fifteen minutes afterward, so that a nurse can check that you feel fine. Some people feel a little tired or have a sore arm the next day. This is normal and usually goes away quickly. If you have a fever on the day, please do not come, and ask for another day. Employees who cannot come next week can visit the clinic downtown, and the company will pay the cost if you show your receipt.",
+                  "ja": "皆さん、こんにちは。従業員向けの無料のインフルエンザ予防接種についてのお知らせです。来週の火曜日と水曜日の10時から4時の間に、3階の会議室で行います。予約は不要ですが、社員証をお持ちください。注射は数分で終わりますが、看護師が体調に問題がないか確認できるよう、そのあと15分間は部屋にとどまってください。翌日に、少し疲れたり腕が痛んだりする人もいます。これは普通のことで、たいてい早く治ります。当日に熱がある場合は来ないで、別の日を申し出てください。来週来られない従業員は、市内の診療所に行くこともでき、領収書を見せれば会社が費用を払います。"
                 }
               ],
               "question": {
-                "text": "What will change at the store starting Monday?",
-                "ja": "月曜日から、この店では何が変わりますか。"
+                "text": "Why are employees asked to stay in the room after the shot?",
+                "ja": "従業員はなぜ、注射のあと部屋にとどまるよう求められていますか。"
               },
               "choices": [
                 {
-                  "text": "Points will be doubled for members.",
-                  "ja": "会員のポイントが2倍になる。"
+                  "text": "They must make an appointment.",
+                  "ja": "予約をしなければならないから。"
                 },
                 {
-                  "text": "The customer service desk will move.",
-                  "ja": "お客様サービスカウンターが移動する。"
+                  "text": "They need to return their employee cards.",
+                  "ja": "社員証を返す必要があるから。"
                 },
                 {
-                  "text": "Plastic bags will not be given out.",
-                  "ja": "レジ袋が配られなくなる。"
+                  "text": "They will receive a receipt.",
+                  "ja": "領収書を受け取るから。"
                 },
                 {
-                  "text": "Bread will be half price.",
-                  "ja": "パンが半額になる。"
+                  "text": "A nurse needs to check that they feel fine.",
+                  "ja": "看護師が体調に問題がないか確認する必要があるから。"
                 }
               ],
-              "answer": 2,
-              "explanation": "月曜日からレジ袋の配布が終わります。ポイント2倍は今週末限り、パンの半額は本日限りの話です。"
+              "answer": 3,
+              "explanation": "看護師が体調に問題がないか確認できるよう、注射のあと15分間は部屋にとどまるよう求められています。"
             }
           ]
         }
@@ -1219,146 +1243,140 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Professor Lee said we can’t use our phones during the test.",
-                  "ja": "リー教授は、試験中は携帯を使ってはいけないと言っていたわ。"
+                  "text": "How was the movie last night?",
+                  "ja": "昨夜の映画はどうだった？"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Not even as a calculator?",
-                  "ja": "電卓がわりにも？"
+                  "text": "I almost fell asleep in the middle. Nothing happened for two hours.",
+                  "ja": "途中で寝そうになったよ。2時間、何も起こらなくて。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "No. He’ll lend us a simple calculator.",
-                  "ja": "だめよ。簡単な電卓を貸してくれるそうよ。"
+                  "text": "Really? I loved the music, though.",
+                  "ja": "そうなの？私は音楽が気に入ったけど。"
                 }
               ],
               "question": {
-                "text": "What are the speakers talking about?",
-                "ja": "2人は何について話していますか。"
+                "text": "Which word describes the man’s opinion of the movie?",
+                "ja": "男性の映画への感想を表す語はどれですか。"
               },
               "choices": [
                 {
-                  "text": "tuition",
-                  "ja": "学費"
+                  "text": "scary",
+                  "ja": "怖い"
                 },
                 {
-                  "text": "grades",
-                  "ja": "成績"
+                  "text": "funny",
+                  "ja": "おもしろい"
                 },
                 {
-                  "text": "textbook",
-                  "ja": "教科書"
+                  "text": "boring",
+                  "ja": "退屈な"
                 },
                 {
-                  "text": "rules",
-                  "ja": "規則"
+                  "text": "moving",
+                  "ja": "感動的な"
                 }
               ],
-              "answer": 3,
-              "explanation": "試験中に携帯を使えるかどうか、電卓は貸してもらえるか、という決まりの話です。答えは rules（規則）です。"
+              "answer": 2,
+              "explanation": "寝そうになり、2時間何も起こらなかったと言っています。その感想を表す語は boring です。"
             },
             {
               "id": "thu-1-2",
               "lines": [
                 {
-                  "speaker": "Man",
+                  "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Could you send me the sales numbers by five o’clock?",
-                  "ja": "5時までに売上の数字を送ってもらえる？"
+                  "text": "Do you want to play tennis this weekend?",
+                  "ja": "今週末、テニスをしない？"
                 },
                 {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "I’m still waiting for the Osaka office to reply.",
-                  "ja": "まだ大阪支店の返事を待っているところなの。"
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "I’d rather stay home, read a book, and do nothing at all.",
+                  "ja": "家で本を読んで、何もしないでいたいな。"
                 },
                 {
-                  "speaker": "Man",
+                  "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Then send what you have now, and add the rest tomorrow.",
-                  "ja": "それなら、今ある分を送って、残りは明日加えてよ。"
+                  "text": "Sounds nice. You’ve been working hard lately.",
+                  "ja": "いいね。最近、がんばって働いていたしね。"
                 }
               ],
               "question": {
-                "text": "Which word describes the woman’s sales numbers right now?",
-                "ja": "今の女性の売上の数字を表す語はどれですか。"
+                "text": "What does the second speaker want to do this weekend?",
+                "ja": "2番目の話者は今週末、何をしたいですか。"
               },
               "choices": [
                 {
-                  "text": "incorrect",
-                  "ja": "間違った"
+                  "text": "exercise",
+                  "ja": "運動する"
                 },
                 {
-                  "text": "incomplete",
-                  "ja": "未完成の"
+                  "text": "relax",
+                  "ja": "くつろぐ"
                 },
                 {
-                  "text": "expensive",
-                  "ja": "高価な"
+                  "text": "travel",
+                  "ja": "旅行する"
                 },
                 {
-                  "text": "outdated",
-                  "ja": "古くなった"
+                  "text": "shop",
+                  "ja": "買い物をする"
                 }
               ],
               "answer": 1,
-              "explanation": "大阪支店の返事待ちで、「今ある分を送り、残りは明日」と言われているので、数字はまだそろっていません。incomplete（未完成の）が正解です。"
+              "explanation": "テニスの誘いを断り、家で本を読んで何もしないでいたいと言っています。したいことは relax です。"
             },
             {
               "id": "thu-1-3",
               "lines": [
                 {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "Which phone should I buy: the cheaper one, or the one with the better camera?",
-                  "ja": "どっちの携帯を買うべきかな。安いほうか、カメラがいいほうか。"
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "The light is best by the window, so let’s take the pictures there. Please smile.",
+                  "ja": "窓のそばが一番光がきれいだから、そこで撮りましょう。笑ってください。"
                 },
                 {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "How often do you take photos?",
-                  "ja": "どのくらい写真を撮るの？"
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "Like this?",
+                  "ja": "こんな感じですか。"
                 },
                 {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "Almost every day, mostly of my dog.",
-                  "ja": "ほぼ毎日。ほとんど犬の写真だよ。"
-                },
-                {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "Then spend the extra money.",
-                  "ja": "それなら、多めにお金を出しなよ。"
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Perfect. Hold it. I’ll take a few more, and then I’ll show you the best ones on the screen.",
+                  "ja": "完璧です。そのまま。あと何枚か撮って、そのあと画面で一番よいものをお見せしますね。"
                 }
               ],
               "question": {
-                "text": "What does the second speaker think is important?",
-                "ja": "2番目の話者は何が大切だと考えていますか。"
+                "text": "What does the first speaker do?",
+                "ja": "最初の話者の仕事は何ですか。"
               },
               "choices": [
                 {
-                  "text": "price",
-                  "ja": "値段"
+                  "text": "photographer",
+                  "ja": "写真家"
                 },
                 {
-                  "text": "battery",
-                  "ja": "電池"
+                  "text": "plumber",
+                  "ja": "配管工"
                 },
                 {
-                  "text": "quality",
-                  "ja": "品質"
+                  "text": "singer",
+                  "ja": "歌手"
                 },
                 {
-                  "text": "color",
-                  "ja": "色"
+                  "text": "architect",
+                  "ja": "建築家"
                 }
               ],
-              "answer": 2,
-              "explanation": "毎日写真を撮るなら「高くても良いカメラのほうを」と勧めています。大切なのは値段ではなく品質（quality）です。"
+              "answer": 0,
+              "explanation": "光の具合を考えて場所を選び、何枚も撮って画面で見せると言っています。仕事は写真家（photographer）です。"
             }
           ]
         },
@@ -1373,117 +1391,129 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Did you see the email? The client meeting has been moved from Wednesday to Tuesday.",
-                  "ja": "メールを見た？取引先との会議が水曜から火曜に移ったよ。"
+                  "text": "Hey, were you in Professor Tanaka’s class on Monday? I was sick and missed it.",
+                  "ja": "ねえ、月曜の田中教授の授業に出た？僕は具合が悪くて休んだんだ。"
                 },
                 {
                   "speaker": "Man 2",
                   "gender": "male",
-                  "text": "Tuesday? But our presentation isn’t finished. I still need the sales charts from Mike’s team.",
-                  "ja": "火曜？でも発表の準備がまだできていないよ。マイクのチームの売上グラフがまだ必要なんだ。"
+                  "text": "Yes, I was. Do you want my notes?",
+                  "ja": "うん、出たよ。ノートがほしい？"
                 },
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "I could finish the charts tonight if you send me the numbers.",
-                  "ja": "数字を送ってくれれば、今夜グラフを仕上げられるよ。"
+                  "text": "Would you mind? I heard there’s a quiz on Friday about that lecture.",
+                  "ja": "いいの？その講義について金曜に小テストがあると聞いたんだ。"
                 },
                 {
                   "speaker": "Man 2",
                   "gender": "male",
-                  "text": "That would help a lot. I’ll send them within an hour, and then I’ll practice the speech.",
-                  "ja": "それは助かる。1時間以内に送って、そのあと話す練習をするよ。"
+                  "text": "Sure, but my handwriting is terrible. I can type them up tonight and send them to you.",
+                  "ja": "もちろん。でも字がひどいんだ。今夜、打ち直して送るよ。"
                 },
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Good. Let’s meet at nine tomorrow morning for a final check.",
-                  "ja": "よし。明日の朝9時に会って、最終確認をしよう。"
+                  "text": "That would be perfect. I’ll buy you a coffee tomorrow.",
+                  "ja": "最高だよ。明日、コーヒーをおごるね。"
+                },
+                {
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "No need. Just tell me if there’s anything you can’t understand.",
+                  "ja": "いいよ。わからないところがあれば教えてね。"
                 }
               ],
               "question": {
-                "text": "What will the first speaker do tonight?",
-                "ja": "最初の話者は今夜何をしますか。"
+                "text": "What will the second speaker do tonight?",
+                "ja": "2番目の話者は今夜、何をしますか。"
               },
               "choices": [
                 {
-                  "text": "Finish the charts for the presentation.",
-                  "ja": "発表用のグラフを仕上げる。"
+                  "text": "Prepare for a quiz on Friday.",
+                  "ja": "金曜の小テストの準備をする。"
                 },
                 {
-                  "text": "Practice the speech.",
-                  "ja": "話す練習をする。"
+                  "text": "Buy a coffee for the first speaker.",
+                  "ja": "最初の話者にコーヒーを買う。"
                 },
                 {
-                  "text": "Write an email to the client.",
-                  "ja": "取引先にメールを書く。"
+                  "text": "Meet the professor about the lecture.",
+                  "ja": "講義について教授に会う。"
                 },
                 {
-                  "text": "Ask another team for numbers.",
-                  "ja": "別のチームに数字を頼む。"
+                  "text": "Type up notes from the lecture.",
+                  "ja": "講義のノートを打ち直す。"
                 }
               ],
-              "answer": 0,
-              "explanation": "最初の話者は、数字を受け取ってグラフを今夜仕上げると言っています。話す練習をするのは、もう一方の話者です。"
+              "answer": 3,
+              "explanation": "2番目の話者は、字が汚いので、今夜ノートを打ち直して送ると言っています。コーヒーをおごるのは最初の話者で、しかも明日の話です。"
             },
             {
               "id": "thu-2-2",
               "lines": [
                 {
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Excuse me. My train to Kanazawa was canceled because of snow. What should I do?",
+                  "ja": "すみません。雪のため、金沢行きの列車が運休になりました。どうすればいいですか。"
+                },
+                {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Hello, I ordered a ceramic lamp online, but it arrived with a crack in the base.",
-                  "ja": "もしもし、オンラインで陶器のランプを注文したのですが、土台にひびが入った状態で届きました。"
+                  "text": "I’m sorry for the trouble. There are two options. You can get a refund, or you can take the nine o’clock train tomorrow morning.",
+                  "ja": "ご迷惑をおかけします。選択肢が2つあります。払い戻しを受けるか、明日の朝9時の列車に乗るかです。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "I’m sorry to hear that. Would you like a refund, or should we send you a new one?",
-                  "ja": "申し訳ございません。返金をご希望ですか、それとも新しい物をお送りしましょうか。"
+                  "text": "I have a wedding at noon tomorrow. Would that train arrive in time?",
+                  "ja": "明日の正午に結婚式があるんです。その列車で間に合いますか。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "I’d like a new one, but I need it before the weekend. My sister’s birthday party is on Saturday.",
-                  "ja": "新しい物がいいのですが、週末までに必要です。土曜に妹の誕生日パーティーがあるんです。"
+                  "text": "It arrives at eleven fifteen. It would be tight, but possible. Or you could take a bus tonight. It leaves in an hour and arrives at five in the morning.",
+                  "ja": "11時15分に着きます。ぎりぎりですが、可能です。または、今夜バスに乗ることもできます。1時間後に出て、朝5時に着きます。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Our standard delivery takes four days, so it would arrive on Monday. Express delivery would get it there by Friday, and we can offer that for free this time.",
-                  "ja": "通常配送は4日かかるので、月曜に届きます。速達なら金曜までに届きますし、今回は無料でご提供できます。"
+                  "text": "A bus sounds uncomfortable, but I can sleep on it. I’ll take the bus.",
+                  "ja": "バスは疲れそうですが、車内で眠れます。バスにします。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Oh, that’s very kind of you. Please send it that way.",
-                  "ja": "まあ、ご親切にありがとうございます。その方法でお願いします。"
+                  "text": "Please go to counter three to get your bus ticket. Your train fare will be refunded.",
+                  "ja": "3番窓口でバスのチケットをお受け取りください。列車の運賃は払い戻されます。"
                 }
               ],
               "question": {
-                "text": "What will the man do?",
-                "ja": "男性は何をしますか。"
+                "text": "Why does the man choose the bus?",
+                "ja": "男性はなぜバスを選びますか。"
               },
               "choices": [
                 {
-                  "text": "Give the woman a refund today.",
-                  "ja": "今日、女性に返金する。"
+                  "text": "He wants to be sure to arrive in time.",
+                  "ja": "確実に間に合いたいから。"
                 },
                 {
-                  "text": "Repair the lamp for free.",
-                  "ja": "ランプを無料で修理する。"
+                  "text": "He prefers it to the train.",
+                  "ja": "列車よりバスのほうが好きだから。"
                 },
                 {
-                  "text": "Deliver the lamp on Monday.",
-                  "ja": "ランプを月曜日に届ける。"
+                  "text": "The train tickets are sold out.",
+                  "ja": "列車の切符が売り切れだから。"
                 },
                 {
-                  "text": "Send a replacement by express delivery.",
-                  "ja": "速達で代わりの品を送る。"
+                  "text": "The bus is cheaper than the train.",
+                  "ja": "バスのほうが列車より安いから。"
                 }
               ],
-              "answer": 3,
-              "explanation": "女性は新しい物を希望し、週末までに必要だと伝えました。男性は今回、速達を無料で提供し、女性もその方法を選んでいます。"
+              "answer": 0,
+              "explanation": "翌朝の列車では11時15分着でぎりぎりなので、朝5時に着くバスを選んでいます。バスは疲れそうだと言っているので、好みではありません。"
             }
           ]
         },
@@ -1496,113 +1526,119 @@ window.LISTENING_DATA = {
               "id": "thu-3-1",
               "lines": [
                 {
-                  "speaker": "Manager",
+                  "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "Welcome to Dalton Printing, everyone. I’m glad you’re joining us. Let me explain a few points about your first week. On Monday, you will receive your security cards at the front desk. On Tuesday and Wednesday, you will attend training sessions about our printing machines, so please wear comfortable shoes, because you will stand most of the time. On Thursday, each of you will visit a different department, and your supervisor will explain what that team does. Lunch is not provided on the first day, but there is a café on the second floor and a small store across the street. If you have any questions, please do not hesitate to ask. We are happy to help.",
-                  "ja": "ダルトン印刷へようこそ、皆さん。ご入社を歓迎します。最初の1週間について、いくつか説明します。月曜日には、正面の受付でセキュリティカードを受け取ります。火曜日と水曜日は、印刷機械についての研修を受けます。ほとんど立ったままになるので、歩きやすい靴で来てください。木曜日には、それぞれ別の部署を訪れ、上司がその部署の仕事を説明します。初日は昼食が出ませんが、2階にカフェがあり、通りの向かいに小さな店もあります。質問があれば、遠慮なく聞いてください。喜んでお手伝いします。"
+                  "text": "Have you heard about the book swap at the community center next month?",
+                  "ja": "来月のコミュニティセンターでの本の交換会のこと、聞いた？"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "A little. People bring books and exchange them, right?",
+                  "ja": "少しね。みんなが本を持ってきて交換するのよね？"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Yes. I’m helping to organize it, and I’m worried because only ten people have signed up so far.",
+                  "ja": "ええ。私が運営を手伝っているんだけど、今のところ10人しか申し込んでいなくて心配なの。"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "That’s low. How are you telling people about it?",
+                  "ja": "少ないわね。どうやって知らせているの？"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "We put posters at the center and sent a message to the members’ group.",
+                  "ja": "センターにポスターを貼って、会員グループにメッセージを送ったわ。"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "Maybe you could also ask local cafés to put a poster in their windows. Many people see them every day.",
+                  "ja": "近所のカフェに、窓にポスターを貼ってもらうよう頼んだら？毎日たくさんの人が見るわよ。"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Good idea! I also thought about asking the school to tell the students.",
+                  "ja": "いい考え！学校に生徒へ知らせてもらうことも考えたの。"
+                },
+                {
+                  "speaker": "Woman 2",
+                  "gender": "female",
+                  "text": "I’d do that too. And add that children’s books are welcome. Parents love bringing those.",
+                  "ja": "それもやるわ。それと、子ども向けの本も歓迎と書くといいわ。親は喜んで持ってくるから。"
+                },
+                {
+                  "speaker": "Woman 1",
+                  "gender": "female",
+                  "text": "Great. I’ll visit the cafés on Saturday.",
+                  "ja": "いいわね。土曜日にカフェを回るわ。"
                 }
               ],
               "question": {
-                "text": "What will new employees do on Thursday?",
-                "ja": "新入社員は木曜日に何をしますか。"
+                "text": "Where does the second speaker suggest putting posters?",
+                "ja": "2番目の話者は、どこにポスターを貼ることを提案していますか。"
               },
               "choices": [
                 {
-                  "text": "Visit different departments.",
-                  "ja": "それぞれ別の部署を訪れる。"
+                  "text": "At the community center.",
+                  "ja": "コミュニティセンター。"
                 },
                 {
-                  "text": "Receive their security cards.",
-                  "ja": "セキュリティカードを受け取る。"
+                  "text": "At the school gate.",
+                  "ja": "学校の門。"
                 },
                 {
-                  "text": "Take training about machines.",
-                  "ja": "機械についての研修を受ける。"
+                  "text": "At local cafés.",
+                  "ja": "近所のカフェ。"
                 },
                 {
-                  "text": "Have lunch at the company.",
-                  "ja": "会社で昼食を取る。"
+                  "text": "At the train station.",
+                  "ja": "駅。"
                 }
               ],
-              "answer": 1,
-              "explanation": "木曜日には、それぞれ別の部署を訪れます。カードの受け取りは月曜日、機械の研修は火曜日と水曜日です。"
+              "answer": 2,
+              "explanation": "2番目の話者は、毎日多くの人が目にするカフェの窓にポスターを貼ってもらうよう提案しています。センターにはすでにポスターを貼っています。"
             },
             {
               "id": "thu-3-2",
               "lines": [
                 {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "Hey, did you read the notice from the neighborhood association about trash collection?",
-                  "ja": "ねえ、町内会のごみ収集についてのお知らせは読んだ？"
-                },
-                {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "I saw it. The collection time is moving from eight o’clock to six thirty in the morning, right?",
-                  "ja": "見たよ。収集時間が8時から朝6時30分に変わるんだよね。"
-                },
-                {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "Yes, starting next month. That’s a problem for me. I leave for work at seven, and I don’t get up until six forty-five.",
-                  "ja": "うん、来月から。僕には困るんだ。7時に仕事に出るのに、起きるのは6時45分なんだよ。"
-                },
-                {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "Why not put your bags out the night before?",
-                  "ja": "前の晩に出しておけば？"
-                },
-                {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "I can’t. The notice says animals may open the bags. I guess I’ll have to wake up earlier, but I don’t like that idea.",
-                  "ja": "それはだめなんだ。動物が袋を開けるかもしれないから、とお知らせに書いてあった。早起きするしかないけど、気が進まないな。"
-                },
-                {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "Well, my apartment is next to the collection point, and I’ll be awake by six anyway. I could put your bags out for you.",
-                  "ja": "うちは収集所の隣だし、どうせ6時には起きているよ。君の分も出してあげられるよ。"
-                },
-                {
-                  "speaker": "Man 1",
-                  "gender": "male",
-                  "text": "Really? That would be a big help. I’ll bring them to your door in the evening.",
-                  "ja": "本当に？すごく助かるよ。夜のうちに君の玄関まで持っていくね。"
-                },
-                {
-                  "speaker": "Man 2",
-                  "gender": "male",
-                  "text": "Fine. Just tie the bags tightly so that animals can’t open them.",
-                  "ja": "いいよ。動物に開けられないように、袋をしっかり縛っておいてね。"
+                  "speaker": "Instructor",
+                  "gender": "female",
+                  "text": "Welcome to Snow Hill Ski School. I’m your instructor for today’s beginner lesson. We’ll meet here at nine, and the lesson lasts three hours. First, I’ll show you how to put on your skis and how to stand up if you fall. We’ll practice on the flat ground near the hut for about forty minutes, which is longer than most people expect. After that, we’ll take the small lift to the gentle slope. Please don’t go to the lift until I tell you. At eleven thirty, we’ll have a break for hot chocolate. If you feel cold, tell me at once. We’ll finish at noon, and you can return your equipment at the rental shop before one o’clock to avoid extra charges.",
+                  "ja": "スノーヒル・スキースクールへようこそ。今日の初心者レッスンを担当する講師です。9時にここに集合し、レッスンは3時間です。まず、スキー板の付け方と、転んだときの立ち上がり方をお見せします。小屋の近くの平らな場所で約40分練習します。ほとんどの人が思うより長いです。そのあと、小さなリフトでなだらかな斜面に行きます。私が言うまでリフトには行かないでください。11時30分にホットチョコレートの休憩があります。寒いときはすぐに言ってください。正午に終わり、1時前にレンタルショップで用具を返せば、追加料金はかかりません。"
                 }
               ],
               "question": {
-                "text": "How will the first speaker’s trash be put out?",
-                "ja": "最初の話者のごみはどうやって出されますか。"
+                "text": "How long will the students practice on the flat ground?",
+                "ja": "生徒は平らな場所でどのくらい練習しますか。"
               },
               "choices": [
                 {
-                  "text": "The second speaker will put it out in the morning.",
-                  "ja": "2番目の話者が朝に出す。"
+                  "text": "About twenty minutes.",
+                  "ja": "約20分。"
                 },
                 {
-                  "text": "The first speaker will get up earlier.",
-                  "ja": "最初の話者が早起きする。"
+                  "text": "About forty minutes.",
+                  "ja": "約40分。"
                 },
                 {
-                  "text": "It will be put out the night before.",
-                  "ja": "前の晩に出される。"
+                  "text": "About one hour.",
+                  "ja": "約1時間。"
                 },
                 {
-                  "text": "The association will change the time again.",
-                  "ja": "町内会が時間をもう一度変更する。"
+                  "text": "About three hours.",
+                  "ja": "約3時間。"
                 }
               ],
-              "answer": 0,
-              "explanation": "2番目の話者が、自分は6時には起きているので代わりに朝出すと申し出て、最初の話者が受け入れています。前の晩に出すのは禁止されており、早起きは「気が進まない」と言っているだけです。"
+              "answer": 1,
+              "explanation": "平らな場所での練習は約40分です。3時間はレッスン全体の長さです。"
             }
           ]
         }
@@ -1623,95 +1659,95 @@ window.LISTENING_DATA = {
               "id": "fri-1-1",
               "lines": [
                 {
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Could you close the window, please? I’m freezing.",
+                  "ja": "窓を閉めてもらえませんか。凍えそうなんです。"
+                },
+                {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Excuse me, this suitcase isn’t mine. Mine is blue with a yellow ribbon on the handle.",
-                  "ja": "すみません、このスーツケースは私のではありません。私のは青で、取っ手に黄色いリボンが付いています。"
+                  "text": "Of course. I thought the fresh air felt nice.",
+                  "ja": "もちろん。新鮮な空気が気持ちいいと思っていたの。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "I’m sorry about that. Let me check the other belt.",
-                  "ja": "申し訳ありません。別のベルトコンベアを確認します。"
-                },
-                {
-                  "speaker": "Woman",
-                  "gender": "female",
-                  "text": "Thank you. I’ve been waiting here for twenty minutes.",
-                  "ja": "ありがとう。ここで20分待っているんです。"
+                  "text": "It does, but my hands are almost frozen.",
+                  "ja": "そうだけど、手がほとんど凍りそうなんだ。"
                 }
               ],
               "question": {
-                "text": "What is the woman looking for?",
-                "ja": "女性は何を探していますか。"
+                "text": "How does the man feel?",
+                "ja": "男性はどう感じていますか。"
               },
               "choices": [
                 {
-                  "text": "luggage",
-                  "ja": "荷物"
+                  "text": "sleepy",
+                  "ja": "眠い"
                 },
                 {
-                  "text": "ticket",
-                  "ja": "チケット"
+                  "text": "angry",
+                  "ja": "怒っている"
                 },
                 {
-                  "text": "passport",
-                  "ja": "パスポート"
+                  "text": "cold",
+                  "ja": "寒い"
                 },
                 {
-                  "text": "jacket",
-                  "ja": "上着"
+                  "text": "thirsty",
+                  "ja": "のどが渇いている"
                 }
               ],
-              "answer": 1,
-              "explanation": "自分のスーツケースではなかったので、自分のものを探しています。探しているのは luggage（荷物）です。luggage という単語は音声には出てきません。"
+              "answer": 2,
+              "explanation": "窓を閉めてほしいと言い、手が凍りそうだと言っています。感じているのは cold（寒さ）です。この単語は音声には出てきません。"
             },
             {
               "id": "fri-1-2",
               "lines": [
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Are you coming to the study group tonight?",
-                  "ja": "今夜の勉強会には来る？"
+                  "text": "Let’s order pizza tonight. I’m too tired to cook.",
+                  "ja": "今夜はピザを頼もうよ。疲れていて料理できないわ。"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "I’d like to, but I have a violin lesson until eight.",
-                  "ja": "行きたいけれど、8時までバイオリンのレッスンがあるの。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Good idea. I’ll call the restaurant.",
+                  "ja": "いいね。お店に電話するよ。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "We’ll be there until ten, so come after your lesson.",
-                  "ja": "10時までやっているから、レッスンのあとに来てね。"
+                  "text": "Please ask for extra cheese.",
+                  "ja": "チーズ多めでお願いしてね。"
                 }
               ],
               "question": {
-                "text": "What is the second speaker’s problem?",
-                "ja": "2番目の話者の問題は何ですか。"
+                "text": "What are the speakers talking about?",
+                "ja": "2人は何について話していますか。"
               },
               "choices": [
                 {
-                  "text": "schedule",
-                  "ja": "予定"
+                  "text": "holiday",
+                  "ja": "休日"
                 },
                 {
-                  "text": "health",
-                  "ja": "健康"
+                  "text": "homework",
+                  "ja": "宿題"
                 },
                 {
-                  "text": "money",
-                  "ja": "お金"
+                  "text": "meeting",
+                  "ja": "会議"
                 },
                 {
-                  "text": "distance",
-                  "ja": "距離"
+                  "text": "dinner",
+                  "ja": "夕食"
                 }
               ],
-              "answer": 0,
-              "explanation": "勉強会に行きたいのに、8時までレッスンがあるため行けません。問題は予定（schedule）の重なりです。"
+              "answer": 3,
+              "explanation": "今夜ピザを注文する話です。これを一語でまとめると dinner（夕食）です。"
             },
             {
               "id": "fri-1-3",
@@ -1719,46 +1755,46 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "Excuse me, could you turn the music down a little? I’m trying to study.",
-                  "ja": "すみません、音楽の音量を少し下げてもらえますか。勉強しようとしているので。"
+                  "text": "You forgot my birthday again.",
+                  "ja": "また僕の誕生日を忘れたね。"
                 },
                 {
                   "speaker": "Woman",
                   "gender": "female",
-                  "text": "Oh, I’m sorry! I didn’t know the walls were so thin.",
-                  "ja": "あら、ごめんなさい！壁がそんなに薄いとは知りませんでした。"
+                  "text": "I’m so sorry! Let me take you out to lunch to make up for it.",
+                  "ja": "本当にごめんなさい！お詫びにランチをごちそうさせて。"
                 },
                 {
                   "speaker": "Man",
                   "gender": "male",
-                  "text": "No problem. Thanks for understanding.",
-                  "ja": "大丈夫です。わかってくれてありがとう。"
+                  "text": "Well, I did hope for a call at least.",
+                  "ja": "うーん、せめて電話は期待していたんだけどな。"
                 }
               ],
               "question": {
-                "text": "What is the man’s complaint?",
-                "ja": "男性の不満は何ですか。"
+                "text": "How does the man feel?",
+                "ja": "男性はどう感じていますか。"
               },
               "choices": [
                 {
-                  "text": "smell",
-                  "ja": "におい"
+                  "text": "grateful",
+                  "ja": "感謝している"
                 },
                 {
-                  "text": "price",
-                  "ja": "値段"
+                  "text": "disappointed",
+                  "ja": "がっかりしている"
                 },
                 {
-                  "text": "noise",
-                  "ja": "騒音"
+                  "text": "calm",
+                  "ja": "落ち着いている"
                 },
                 {
-                  "text": "temperature",
-                  "ja": "温度"
+                  "text": "amused",
+                  "ja": "面白がっている"
                 }
               ],
-              "answer": 2,
-              "explanation": "勉強中なので音楽の音量を下げてほしいと頼んでいます。不満は騒音（noise）です。"
+              "answer": 1,
+              "explanation": "誕生日を忘れられ、「せめて電話は期待していた」と言っています。その気持ちを表す語は disappointed です。"
             }
           ]
         },
@@ -1773,70 +1809,70 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "I have to choose a second language for next year. French or Korean?",
-                  "ja": "来年の第二外国語を選ばないといけないの。フランス語か韓国語か。"
+                  "text": "I want to plan a surprise party for Emi’s graduation, but I don’t know where to hold it.",
+                  "ja": "エミの卒業のサプライズパーティーを計画したいんだけど、どこでやればいいかわからなくて。"
                 },
                 {
                   "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "Which one do you like more?",
-                  "ja": "どっちのほうが好き？"
+                  "text": "How many people are coming?",
+                  "ja": "何人来るの？"
                 },
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "I like both. French is useful for travel, but the Korean class has an exchange program with a university in Seoul.",
-                  "ja": "どっちも好き。フランス語は旅行に役立つけれど、韓国語のクラスにはソウルの大学との交流プログラムがあるの。"
+                  "text": "About fifteen. My apartment is too small, and a restaurant would be expensive.",
+                  "ja": "15人くらい。私のアパートは狭すぎるし、レストランは高いし。"
                 },
                 {
                   "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "That sounds exciting. You could make friends there.",
-                  "ja": "わくわくするわね。向こうで友だちもできるわ。"
+                  "text": "What about the community center? We can rent the kitchen room for fifty dollars, and we can bring our own food.",
+                  "ja": "コミュニティセンターはどう？キッチン付きの部屋が50ドルで借りられて、食べ物は持ち込めるわよ。"
                 },
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "Exactly. But the Korean class meets at eight in the morning.",
-                  "ja": "そうなの。でも韓国語のクラスは朝8時からなのよ。"
+                  "text": "That’s cheaper, but I’m worried Emi might see us preparing.",
+                  "ja": "安くなるわね。でも、準備しているところをエミに見られないか心配だわ。"
                 },
                 {
                   "speaker": "Woman 2",
                   "gender": "female",
-                  "text": "You always say you’re not a morning person, but chances like that don’t come often.",
-                  "ja": "朝は苦手だっていつも言っているけど、そういうチャンスはあまりないわよ。"
+                  "text": "Then we can decorate in the morning, and a friend can take Emi out until the guests arrive.",
+                  "ja": "それなら朝のうちに飾り付けをして、友だちにエミを連れ出してもらって、みんなが着くまで待てばいいわ。"
                 },
                 {
                   "speaker": "Woman 1",
                   "gender": "female",
-                  "text": "You’re right. I’ll sign up for Korean.",
-                  "ja": "その通りね。韓国語に登録するわ。"
+                  "text": "Perfect. I’ll call the center and ask which Saturday is free.",
+                  "ja": "完璧ね。センターに電話して、どの土曜日が空いているか聞いてみるわ。"
                 }
               ],
               "question": {
-                "text": "Why does the first speaker choose Korean?",
-                "ja": "最初の話者はなぜ韓国語を選びますか。"
+                "text": "What will the first speaker do next?",
+                "ja": "最初の話者は次に何をしますか。"
               },
               "choices": [
                 {
-                  "text": "The class meets at a convenient time.",
-                  "ja": "そのクラスは都合のよい時間にあるから。"
+                  "text": "Call the community center.",
+                  "ja": "コミュニティセンターに電話する。"
                 },
                 {
-                  "text": "The language is useful for travel.",
-                  "ja": "その言語は旅行に役立つから。"
+                  "text": "Book a table at a restaurant.",
+                  "ja": "レストランの席を予約する。"
                 },
                 {
-                  "text": "The class includes an exchange program.",
-                  "ja": "そのクラスには交流プログラムがあるから。"
+                  "text": "Invite more guests.",
+                  "ja": "もっと招待客を呼ぶ。"
                 },
                 {
-                  "text": "The class is easier than French.",
-                  "ja": "そのクラスはフランス語より簡単だから。"
+                  "text": "Take the graduate out for the day.",
+                  "ja": "卒業する人を一日連れ出す。"
                 }
               ],
-              "answer": 2,
-              "explanation": "韓国語のクラスにはソウルの大学との交流プログラムがあり、そういう機会は多くないと言われて選んでいます。旅行に役立つのはフランス語、朝8時の授業は不利な点です。"
+              "answer": 0,
+              "explanation": "最初の話者は「センターに電話して、どの土曜日が空いているか聞く」と言っています。レストランは高いので候補から外れ、連れ出すのは友だちの役割です。"
             },
             {
               "id": "fri-2-2",
@@ -1844,58 +1880,76 @@ window.LISTENING_DATA = {
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "Did you check the weather for Saturday? The forecast says rain in the mountains.",
-                  "ja": "土曜の天気を調べた？山では雨の予報だよ。"
+                  "text": "Why are you walking like that? Did you hurt your leg?",
+                  "ja": "どうしてそんな歩き方をしているの？足をけがしたの？"
                 },
                 {
                   "speaker": "Man 2",
                   "gender": "male",
-                  "text": "Really? We planned to hike to the lake.",
-                  "ja": "本当に？湖までハイキングする予定だったのに。"
+                  "text": "I twisted my ankle during soccer practice yesterday. It’s swollen.",
+                  "ja": "昨日のサッカーの練習で足首をひねったんだ。はれているよ。"
                 },
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "We could go on Sunday instead. It’s supposed to be sunny.",
-                  "ja": "かわりに日曜に行けるよ。晴れる予報だから。"
+                  "text": "You should see a doctor. It might be broken.",
+                  "ja": "医者に行ったほうがいいよ。折れているかもしれない。"
                 },
                 {
                   "speaker": "Man 2",
                   "gender": "male",
-                  "text": "I have a family dinner on Sunday evening, but we could start early and be home by four.",
-                  "ja": "日曜の夜は家族の夕食があるけど、早く出発すれば4時には帰れるよ。"
+                  "text": "I don’t think so. I can still walk. I’ll just rest it for a few days.",
+                  "ja": "そうは思わないな。まだ歩けるし。数日休めばいいよ。"
                 },
                 {
                   "speaker": "Man 1",
                   "gender": "male",
-                  "text": "That works. Let’s meet at the station at seven.",
-                  "ja": "それならいいね。7時に駅で会おう。"
+                  "text": "But there’s a tournament next Sunday. If it’s serious, you’ll miss your chance to play.",
+                  "ja": "でも来週の日曜に大会があるよ。ひどかったら、出るチャンスを逃すことになる。"
+                },
+                {
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "Hmm. You have a point. The hospital near here has a late clinic today.",
+                  "ja": "うーん、確かにそうだね。この近くの病院は、今日は夜の診察があるんだ。"
+                },
+                {
+                  "speaker": "Man 1",
+                  "gender": "male",
+                  "text": "Go after work. I’ll finish your tasks.",
+                  "ja": "仕事のあとに行きなよ。君の分の仕事は僕が片付けるから。"
+                },
+                {
+                  "speaker": "Man 2",
+                  "gender": "male",
+                  "text": "Thanks. I’ll go right after work.",
+                  "ja": "ありがとう。仕事が終わったらすぐ行くよ。"
                 }
               ],
               "question": {
-                "text": "Why will the speakers leave early on Sunday?",
-                "ja": "2人はなぜ日曜日に早く出発しますか。"
+                "text": "Why does the second speaker decide to see a doctor?",
+                "ja": "2番目の話者はなぜ医者に行くことにしましたか。"
               },
               "choices": [
                 {
-                  "text": "The weather will be bad later.",
-                  "ja": "あとで天気が悪くなるから。"
+                  "text": "The ankle is too painful to walk on.",
+                  "ja": "足首が痛くて歩けないから。"
                 },
                 {
-                  "text": "One of them has a family dinner.",
-                  "ja": "どちらかが家族との夕食があるから。"
+                  "text": "The practice schedule has changed.",
+                  "ja": "練習の予定が変わったから。"
                 },
                 {
-                  "text": "The trail will be crowded.",
-                  "ja": "登山道が混むから。"
+                  "text": "A coach asked for a medical check.",
+                  "ja": "コーチに診察を求められたから。"
                 },
                 {
-                  "text": "The lake closes at noon.",
-                  "ja": "湖が正午に閉まるから。"
+                  "text": "A tournament is coming soon.",
+                  "ja": "もうすぐ大会があるから。"
                 }
               ],
-              "answer": 1,
-              "explanation": "日曜の夜に家族の夕食があるため、早く出発して4時には帰ろうとしています。日曜は晴れの予報なので、天気は理由ではありません。"
+              "answer": 3,
+              "explanation": "来週の日曜に大会があり、ひどければ出られなくなるという指摘を受けて、医者に行くことにしました。まだ歩けると言っているので、歩けないほど痛いわけではありません。"
             }
           ]
         },
@@ -1908,113 +1962,107 @@ window.LISTENING_DATA = {
               "id": "fri-3-1",
               "lines": [
                 {
-                  "speaker": "Principal",
-                  "gender": "male",
-                  "text": "Good morning, students. I have an important announcement about Sports Day. The weather report says it will rain heavily this Friday, so we have decided to hold the event on Monday instead. There will be no regular classes on that day, and you should come to school at the usual time wearing your gym clothes. Since the field will be wet, the relay race will be held in the gym, and the tug-of-war will be canceled. Parents who planned to attend on Friday are welcome to come on Monday, but they do not need to tell the office in advance. Please give this letter to your family tonight. Thank you for your cooperation.",
-                  "ja": "生徒の皆さん、おはようございます。運動会について大切なお知らせがあります。天気予報によると今週の金曜日は大雨になるので、かわりに月曜日に行うことにしました。その日は通常の授業はなく、いつもの時間に体操服を着て登校してください。グラウンドがぬれているため、リレーは体育館で行い、綱引きは中止します。金曜日に来る予定だった保護者の方は月曜日に来ていただいて構いませんが、事前に事務室へ連絡する必要はありません。今夜、この手紙をご家族に渡してください。ご協力ありがとうございます。"
+                  "speaker": "Teacher",
+                  "gender": "female",
+                  "text": "Good morning, everyone. I have some information about the last week of the term. On Monday, we’ll have the usual classes. On Tuesday, there will be a school-wide cleaning day, so please wear clothes that can get dirty and bring a towel. On Wednesday, the winter concert will be held in the gym from ten o’clock. Students who are playing in the concert must come at eight thirty to practice. On Thursday, you will receive your report cards. Please bring a bag to carry your books and personal items home. On Friday, school will end at noon, and there will be no lunch served. After the vacation, classes start again on January eighth. Have a wonderful holiday.",
+                  "ja": "皆さん、おはようございます。学期の最後の週についてお知らせします。月曜日は、いつもどおりの授業があります。火曜日は全校の大掃除の日なので、汚れてもよい服を着て、タオルを持ってきてください。水曜日は、10時から体育館で冬のコンサートがあります。コンサートで演奏する生徒は、練習のため8時30分に来なければなりません。木曜日は通知表を受け取ります。本や私物を持ち帰るためのかばんを持ってきてください。金曜日は正午に終わり、給食は出ません。休み明けの授業は1月8日から再開します。よい休日をお過ごしください。"
                 }
               ],
               "question": {
-                "text": "What will happen to the relay race?",
-                "ja": "リレーはどうなりますか。"
+                "text": "What should students bring on Tuesday?",
+                "ja": "生徒は火曜日に何を持ってくるべきですか。"
               },
               "choices": [
                 {
-                  "text": "It will take place inside the gym.",
-                  "ja": "体育館の中で行われる。"
+                  "text": "A towel.",
+                  "ja": "タオル。"
                 },
                 {
-                  "text": "It will be canceled.",
-                  "ja": "中止になる。"
+                  "text": "A music book.",
+                  "ja": "楽譜。"
                 },
                 {
-                  "text": "It will be held on Friday.",
-                  "ja": "金曜日に行われる。"
+                  "text": "A bag for their books.",
+                  "ja": "本を持ち帰るためのかばん。"
                 },
                 {
-                  "text": "It will have fewer teams.",
-                  "ja": "チームの数が減る。"
+                  "text": "A lunch box.",
+                  "ja": "お弁当。"
                 }
               ],
               "answer": 0,
-              "explanation": "グラウンドがぬれているため、リレーは体育館で行われます。中止になるのは綱引きです。"
+              "explanation": "火曜日は大掃除の日なので、汚れてもよい服とタオルが必要です。かばんは木曜日、お弁当は金曜日に関わる話です。"
             },
             {
               "id": "fri-3-2",
               "lines": [
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "Have you heard that Ms. Taylor is leaving the company at the end of the month?",
-                  "ja": "テイラーさんが月末で会社を辞めるって聞いた？"
+                  "text": "Hello, I’m planning a winter trip for my parents. They’d like to visit hot springs.",
+                  "ja": "こんにちは。両親のための冬の旅行を計画しています。温泉に行きたいそうです。"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "Yes, I’m sad about it. We should do something for her.",
-                  "ja": "ええ、悲しいわ。何かしてあげたいわね。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "We have two popular packages. The first goes to Beppu for three days. It’s one hundred ninety thousand yen, and breakfast is included.",
+                  "ja": "人気のプランが2つあります。1つ目は3日間の別府で、19万円、朝食付きです。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "I was thinking of a small party in the meeting room. We could order sandwiches.",
-                  "ja": "会議室で小さなパーティーをしようかと思っていたの。サンドイッチを頼めるわ。"
+                  "text": "And the second?",
+                  "ja": "2つ目は？"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "Good. But what about a gift? Everyone could give five dollars.",
-                  "ja": "いいわね。でもプレゼントは？みんな5ドルずつ出せばいいわ。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Hakone, also three days, for one hundred sixty thousand. It includes dinner but not breakfast, and it’s closer, so there’s less time on the train.",
+                  "ja": "同じく3日間の箱根で、16万円です。夕食付きで朝食は含まれず、近いので電車に乗る時間が短くなります。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "I’m not sure money is the best idea. People have different budgets.",
-                  "ja": "お金が最善とは限らないと思うの。人によって予算が違うから。"
+                  "text": "My father gets tired on long trips, so the shorter travel time matters. But my mother loves breakfast at hotels.",
+                  "ja": "父は長旅で疲れるので、移動時間が短いのは大事です。でも母はホテルの朝食が大好きなんです。"
                 },
                 {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "True. How about a card that everyone signs? We can also ask each person to write a short memory.",
-                  "ja": "確かに。みんなが署名するカードはどう？一人ひとりに短い思い出も書いてもらえるわ。"
+                  "speaker": "Man",
+                  "gender": "male",
+                  "text": "Then the Hakone package may suit them better. You can add breakfast for just two thousand yen per day.",
+                  "ja": "それなら箱根のプランのほうが合うかもしれません。朝食は1日2,000円で追加できます。"
                 },
                 {
-                  "speaker": "Woman 1",
+                  "speaker": "Woman",
                   "gender": "female",
-                  "text": "That’s lovely. I’ll buy the card, and you could ask the others for their messages.",
-                  "ja": "素敵ね。カードは私が買うから、あなたがみんなにメッセージをお願いしてくれる？"
-                },
-                {
-                  "speaker": "Woman 2",
-                  "gender": "female",
-                  "text": "Sure, and I’ll ask the manager about using the meeting room.",
-                  "ja": "いいわよ。それと、会議室を使えるか部長に聞いてみるわ。"
+                  "text": "That’s still cheaper than the first one. I’ll take Hakone with breakfast.",
+                  "ja": "それでも1つ目より安いですね。朝食付きで箱根にします。"
                 }
               ],
               "question": {
-                "text": "What will the first speaker do?",
-                "ja": "最初の話者は何をしますか。"
+                "text": "Why does the woman choose the Hakone package?",
+                "ja": "女性はなぜ箱根のプランを選びますか。"
               },
               "choices": [
                 {
-                  "text": "Collect five dollars from each person.",
-                  "ja": "一人ずつから5ドルを集める。"
+                  "text": "The hotel is much bigger.",
+                  "ja": "ホテルがずっと大きいから。"
                 },
                 {
-                  "text": "Order sandwiches for the party.",
-                  "ja": "パーティー用のサンドイッチを注文する。"
+                  "text": "The travel time is shorter and the cost is lower.",
+                  "ja": "移動時間が短く、費用も安いから。"
                 },
                 {
-                  "text": "Ask about using the meeting room.",
-                  "ja": "会議室の利用について尋ねる。"
+                  "text": "Breakfast is already included.",
+                  "ja": "朝食がもともと含まれているから。"
                 },
                 {
-                  "text": "Buy a card for everyone to sign.",
-                  "ja": "みんなが署名するカードを買う。"
+                  "text": "The trip lasts one day longer.",
+                  "ja": "旅行が1日長いから。"
                 }
               ],
-              "answer": 3,
-              "explanation": "最初の話者は「カードは私が買う」と言っています。メッセージ集めと会議室の確認は2番目の話者が引き受けました。お金を集める案は退けられています。"
+              "answer": 1,
+              "explanation": "箱根は別府より近く、移動時間が短いので父親が疲れにくく、朝食を追加しても1つ目より安くなります。朝食は含まれておらず、日数はどちらも3日間です。"
             }
           ]
         }
