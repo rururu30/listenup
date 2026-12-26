@@ -769,8 +769,8 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 /* ---------- ヘッダー ---------- */
 .site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; }
-/* アイコンができたら images/icon.png を置き、background を「url(../images/icon.png) center / cover」に変える */
-.site-icon { flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--card); }
+/* アイコンができたら images/icon.png を置き、background を「url(../images/icon.png) center / cover」に変える（指定はこの1か所） */
+.site-icon { flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--canvas); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
 .info p { margin-top: 10px; }
 .info + .btn { margin-top: 16px; }
@@ -789,3 +789,46 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
   .toc a:hover { transform: none; }
 }
 .home-title span { display: inline-block; }
+
+/* ---------- 固定ヘッダー（色の帯を画面の横幅いっぱいに広げる） ---------- */
+.site-head {
+  --head-bg: #dce6ff;
+  position: sticky; top: 0; z-index: 5;
+  margin-top: -12px;
+  padding: calc(10px + env(safe-area-inset-top)) 0 8px;
+}
+.site-head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: var(--head-bg); transition: background-color 0.2s;
+}
+@media (hover: hover) {
+  .site-head:not(:hover):not(:focus-within) { --head-bg: rgba(220, 230, 255, 0.82); }
+  .site-head:not(:hover):not(:focus-within)::before { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+
+/* ヘッダーのボタン：下線が左から右へ伸びる */
+.site-nav .btn-ghost { position: relative; }
+.site-nav .btn-ghost::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 2px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+}
+.site-nav .btn-ghost:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .site-nav .btn-ghost:hover { background: transparent; }
+  .site-nav .btn-ghost:hover::after { transform: scaleX(1); }
+}
+
+/* ---------- 見出しと説明 ---------- */
+.site-head + .hero { text-align: center; margin-top: 28px; }
+.site-head + .hero .hero-sub { max-width: 34em; margin: 20px auto 0; line-height: 1.9; }
+
+/* ---------- レベル見出しの「〜程度」 ---------- */
+.level h2 small {
+  display: inline-block; vertical-align: middle; padding: 3px 12px;
+  border-radius: var(--r-full); background: #ffe08a; color: var(--ink);
+  font-size: 1rem; font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-head::before, .site-nav .btn-ghost::after { transition: none; }
+}
+html, body { overflow-x: clip; }
