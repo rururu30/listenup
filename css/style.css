@@ -792,18 +792,17 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 
 /* ---------- 固定ヘッダー（色の帯を画面の横幅いっぱいに広げる） ---------- */
 .site-head {
-  --head-bg: #dce6ff;
   position: sticky; top: 0; z-index: 5;
   margin-top: -12px;
   padding: calc(10px + env(safe-area-inset-top)) 0 8px;
 }
 .site-head::before {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: var(--head-bg); transition: background-color 0.2s;
+  background-color: #dce6ff; transition: background-color 0.4s ease;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 @media (hover: hover) {
-  .site-head:not(:hover):not(:focus-within) { --head-bg: rgba(220, 230, 255, 0.82); }
-  .site-head:not(:hover):not(:focus-within)::before { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .site-head:not(:hover):not(:focus-within)::before { background-color: rgba(220, 230, 255, 0.65); }
 }
 
 /* ヘッダーのボタン：下線が左から右へ伸びる */
@@ -824,11 +823,27 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 
 /* ---------- レベル見出しの「〜程度」 ---------- */
 .level h2 small {
-  display: inline-block; vertical-align: middle; padding: 3px 12px;
-  border-radius: var(--r-full); background: #ffe08a; color: var(--ink);
-  font-size: 1rem; font-weight: 700;
+  display: inline-block; vertical-align: middle; margin-left: 12px; padding: 0 0 0 10px;
+  border-radius: 0; background: none; border-left: 3px solid #c62839; color: #c62839;
+  font-size: 1rem; font-weight: 700; line-height: 1.3;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-head::before, .site-nav .btn-ghost::after { transition: none; }
 }
 html, body { overflow-x: clip; }
+
+/* ---------- ヘッダーは1行に収める ---------- */
+.site-head, .site-nav { flex-wrap: nowrap; }
+.brand, .site-nav .btn-ghost { white-space: nowrap; }
+@media (max-width: 440px) {
+  .brand { gap: 6px; font-size: 1.05rem; }
+  .site-icon { width: 32px; height: 32px; }
+  .site-nav .btn-ghost { padding: 8px 6px; font-size: 0.78rem; }
+  .site-nav .btn-ghost::after { left: 6px; right: 6px; }
+}
+
+/* ---------- 見出し下の音の波 ---------- */
+.home-title::after {
+  content: ""; display: block; width: min(280px, 80%); height: 28px; margin: 14px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 28' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' x2='280' y1='0' y2='0' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%232f7bff'/%3E%3Cstop offset='1' stop-color='%23ff5c9a'/%3E%3C/linearGradient%3E%3Cpath d='M2 14Q19 10 36 14T70 14Q87 0 104 14T138 14Q155 2 172 14T206 14Q223 6 240 14T278 14' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
