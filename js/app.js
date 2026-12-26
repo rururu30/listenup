@@ -1,7 +1,7 @@
 /*
  * ListenUp — 画面と操作
  *
- * 問題データは data/questions.js（window.LISTENING_DATA）から読み込む。
+ * 問題データは data/level1.js〜level5.js（window.LISTENUP_LEVELS）から読み込む。
  * 音声は js/speech.js（window.Speech）が担当する。
  * 回答の記録はブラウザの localStorage に、問題IDごとに保存する。
  * 保存できない環境でも、画面を開いている間は回答を保持して動き続ける。
@@ -9,19 +9,14 @@
 (function () {
   "use strict";
 
-  var DAYS = [
-    { key: "mon", ja: "月曜日", en: "MON", dow: 1 },
-    { key: "tue", ja: "火曜日", en: "TUE", dow: 2 },
-    { key: "wed", ja: "水曜日", en: "WED", dow: 3 },
-    { key: "thu", ja: "木曜日", en: "THU", dow: 4 },
-    { key: "fri", ja: "金曜日", en: "FRI", dow: 5 }
+  var LEVELS = [
+    { n: 1, note: "中学1年程度" },
+    { n: 2, note: "中学2年程度" },
+    { n: 3, note: "中学3年程度" },
+    { n: 4, note: "高校1〜2年程度" },
+    { n: 5, note: "高校卒業程度" }
   ];
-  var SECTION_COUNTS = [3, 2, 2];
-  var SECTION_DEFAULTS = {
-    1: { title: "単語を選ぶ", instruction: "短い英文を聞いて、内容に合う英単語を選びましょう。" },
-    2: { title: "会話を聞く", instruction: "会話と質問を聞いて、最も適切な英文を選びましょう。" },
-    3: { title: "長めの英文を聞く", instruction: "英文と質問を聞いて、最も適切な英文を選びましょう。" }
-  };
+  var TYPES = { conversation: "会話", talk: "説明文" };
   var LETTERS = ["A", "B", "C", "D"];
   var SETTINGS_KEY = "listenup:settings:v1";
   var ANSWERS_KEY = "listenup:answers:v1";
@@ -30,7 +25,7 @@
   var root = document.getElementById("app");
   var answers = {};
   var settings = loadSettings();
-  var dataInfo = { errors: [], days: {}, weekLabel: "" };
+  var dataInfo = { errors: [], levels: {}, byId: {} };
   var liveRegion = null;
   var dialog = null;
   var listenersReady = false;
@@ -91,9 +86,11 @@
 
   function isStr(v) { return typeof v === "string" && v.trim() !== ""; }
 
-  function validateQuestion(q, secNumber, label, errors) {
+  function validateQuestion(q, label, errors) {
     if (!q || typeof q !== "object") { errors.push(label + "：問題が正しい形式ではありません。"); return; }
     if (!isStr(q.id)) errors.push(label + "：id がありません。");
+    if (!isStr(q.title)) errors.push(label + "：title（題名）がありません。");
+    if (!TYPES[q.type]) errors.push(label + "：type は conversation か talk にしてください。");
     if (!Array.isArray(q.lines) || q.lines.length === 0) {
       errors.push(label + "：lines（読み上げる英文）がありません。");
     } else {
@@ -104,11 +101,7 @@
         }
       });
     }
-    if (secNumber === 1) {
-      if (q.question && (!isStr(q.question.text) || !isStr(q.question.ja))) {
-        errors.push(label + "：question は text と ja が必要です。");
-      }
-    } else if (!q.question || !isStr(q.question.text) || !isStr(q.question.ja)) {
+    if (!q.question || !isStr(q.question.text) || !isStr(q.question.ja)) {
       errors.push(label + "：question（質問の英文と日本語訳）が必要です。");
     }
     if (!Array.isArray(q.choices) || q.choices.length !== 4) {
@@ -127,54 +120,27 @@
   }
 
   function validateData(data) {
-    var errors = [];
-    var days = {};
-    var weekLabel = "";
-    if (!data || typeof data !== "object" || !Array.isArray(data.days)) {
-      errors.push("問題データを読み込めませんでした。data/questions.js の中身と形式を確認してください。");
-      return { errors: errors, days: days, weekLabel: weekLabel };
-    }
-    weekLabel = isStr(data.weekLabel) ? data.weekLabel : "";
-    var usedIds = {};
-
-    data.days.forEach(function (d, di) {
-      var def = null;
-      DAYS.forEach(function (x) { if (d && x.key === d.day) def = x; });
-      if (!def) {
-        errors.push("days[" + di + "]：day は mon・tue・wed・thu・fri のいずれかにしてください。");
+    var errors = [], levels = {}, byId = {};
+    LEVELS.forEach(function (def) {
+      var d = data && data[def.n];
+      if (!d || !Array.isArray(d.questions)) {
+        errors.push("data/level" + def.n + ".js を読み込めませんでした。");
         return;
       }
-      if (days[def.key]) {
-        errors.push(def.ja + "：同じ曜日のデータが複数あります。");
-        return;
-      }
-      var before = errors.length;
-      var flat = [];
-      if (!Array.isArray(d.sections) || d.sections.length !== 3) {
-        errors.push(def.ja + "：大問は3つ必要です。");
-      } else {
-        d.sections.forEach(function (sec, si) {
-          var secLabel = def.ja + " 大問" + (si + 1);
-          if (!sec || !Array.isArray(sec.questions) || sec.questions.length !== SECTION_COUNTS[si]) {
-            errors.push(secLabel + "：問題数は " + SECTION_COUNTS[si] + " 問にしてください。");
-            return;
-          }
-          sec.questions.forEach(function (q, qi) {
-            var label = secLabel + " 問" + (qi + 1);
-            validateQuestion(q, si + 1, label, errors);
-            if (q && isStr(q.id)) {
-              if (usedIds[q.id]) errors.push(label + "：id「" + q.id + "」が他の問題と重複しています。");
-              usedIds[q.id] = true;
-            }
-            flat.push({ section: sec, secIndex: si, secNumber: si + 1, qIndex: qi, q: q, no: flat.length + 1 });
-          });
-        });
-      }
-      if (errors.length === before) {
-        days[def.key] = { def: def, raw: d, flat: flat, isDummy: d.isDummy === true };
-      }
+      var list = [];
+      d.questions.forEach(function (q, i) {
+        var label = "Level " + def.n + " の " + (i + 1) + "番目";
+        var before = errors.length;
+        validateQuestion(q, label, errors);
+        if (q && byId[q.id]) errors.push(label + "：id「" + q.id + "」が重複しています。");
+        if (errors.length !== before) return;
+        var it = { level: def.n, q: q, index: list.length, no: ("00" + (i + 1)).slice(-3) };
+        list.push(it);
+        byId[q.id] = it;
+      });
+      levels[def.n] = list;
     });
-    return { errors: errors, days: days, weekLabel: weekLabel };
+    return { errors: errors, levels: levels, byId: byId };
   }
 
   /* ================= 回答の状態 ================= */
@@ -187,22 +153,6 @@
 
   function peekRec(dayKey, qid) {
     return (answers[dayKey] && answers[dayKey][qid]) || null;
-  }
-
-  function dayStats(dayKey, day) {
-    var s = { total: day.flat.length, answered: 0, correct: 0, viewed: 0, done: 0 };
-    day.flat.forEach(function (it) {
-      var r = peekRec(dayKey, it.q.id);
-      if (!r) return;
-      if (r.choice !== null) {
-        s.answered += 1;
-        if (r.choice === it.q.answer) s.correct += 1;
-      } else if (r.revealed) {
-        s.viewed += 1;
-      }
-    });
-    s.done = s.answered + s.viewed;
-    return s;
   }
 
   /* ================= 回答の保存（localStorage） ================= */
@@ -237,15 +187,13 @@
 
   function loadSaved() {
     var all = readStore();
-    Object.keys(dataInfo.days).forEach(function (dk) {
-      dataInfo.days[dk].flat.forEach(function (it) {
-        var r = all[it.q.id];
-        if (!r) return;
-        var c = r.choice;
-        var rec = getRec(dk, it.q.id);
-        rec.choice = (c === 0 || c === 1 || c === 2 || c === 3) ? c : null;
-        rec.revealed = r.revealed === true;
-      });
+    Object.keys(dataInfo.byId).forEach(function (id) {
+      var r = all[id];
+      if (!r) return;
+      var c = r.choice;
+      var rec = getRec(dataInfo.byId[id].level, id);
+      rec.choice = (c === 0 || c === 1 || c === 2 || c === 3) ? c : null;
+      rec.revealed = r.revealed === true;
     });
   }
 
@@ -254,23 +202,12 @@
       "このブラウザでは回答の記録を保存できません。ページを閉じると記録が消えます。" }) : null;
   }
 
-  function firstUndone(dayKey, day) {
-    for (var i = 0; i < day.flat.length; i++) {
-      var r = peekRec(dayKey, day.flat[i].q.id);
-      if (!r || (r.choice === null && !r.revealed)) return i + 1;
-    }
-    return 0;
-  }
-
   /* ================= ルーティング ================= */
 
   function parseRoute() {
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-    if (parts[0] === "day" && parts[1]) {
-      if (parts[2] === "result") return { name: "result", day: parts[1] };
-      var n = parseInt(parts[2], 10);
-      return { name: "question", day: parts[1], n: isNaN(n) ? 1 : n };
-    }
+    if (parts[0] === "q" && parts[1]) return { name: "question", id: parts[1] };
+    if (parts[0] === "level" && parts[1]) return { name: "home", level: parseInt(parts[1], 10) };
     return { name: "home" };
   }
 
@@ -283,9 +220,7 @@
     if (dataInfo.errors.length) {
       node = renderDataError();
     } else if (r.name === "question") {
-      node = renderQuestion(r.day, r.n);
-    } else if (r.name === "result") {
-      node = renderResult(r.day);
+      node = renderQuestion(r.id);
     }
     if (!node) node = renderHome();
 
@@ -296,7 +231,9 @@
       window.scrollTo(0, y);
     } else {
       window.scrollTo(0, 0);
-      var f = document.querySelector("[data-focus]");
+      var target = r.level ? document.getElementById("level-" + r.level) : null;
+      if (target && target.scrollIntoView) target.scrollIntoView();
+      var f = target ? target.querySelector("h2") : document.querySelector("[data-focus]");
       if (f && typeof f.focus === "function") f.focus({ preventScroll: true });
     }
   }
@@ -312,7 +249,7 @@
     return h("div", { class: "page" }, [
       h("h1", { class: "hero-title", tabindex: "-1", "data-focus": "", text: "問題データに問題があります" }),
       h("div", { class: "notice is-error", role: "alert" }, [
-        h("p", { text: "data/questions.js の形式を確認してください。内容は書き換えていません。" }),
+        h("p", { text: "data フォルダの問題データの形式を確認してください。内容は書き換えていません。" }),
         h("ul", null, items)
       ]),
       h("p", { class: "home-note", text: "形式の説明は data/DATA_FORMAT.md にあります。" })
@@ -321,48 +258,6 @@
 
   function renderHome() {
     document.title = "ListenUp｜英語リスニング練習";
-    var today = new Date().getDay();
-    var anyDummy = false;
-
-    var list = h("ul", { class: "day-list" });
-    DAYS.forEach(function (def) {
-      var day = dataInfo.days[def.key];
-      var li = h("li");
-      if (!day) {
-        li.appendChild(h("div", { class: "day-card is-disabled day-" + def.key }, [
-          h("div", { class: "day-head" }, [
-            h("span", { class: "day-name", text: def.ja }),
-            h("span", { class: "day-en", text: def.en })
-          ]),
-          h("p", { class: "day-meta", text: "この曜日の問題データはまだありません。" })
-        ]));
-        list.appendChild(li);
-        return;
-      }
-      if (day.isDummy) anyDummy = true;
-      var st = dayStats(def.key, day);
-      var resume = firstUndone(def.key, day);
-      var href = "#/day/" + def.key + "/" + (resume || 1);
-      var status;
-      if (st.done === 0) status = "まだ始めていません";
-      else if (st.done >= st.total) status = "完了　正解 " + st.correct + " / " + st.total;
-      else status = "回答 " + st.done + " / " + st.total + "　続きから始められます";
-
-      li.appendChild(h("a", { class: "day-card day-" + def.key, href: href }, [
-        h("div", { class: "day-head" }, [
-          h("span", { class: "day-name", text: def.ja }),
-          h("span", { class: "day-en", text: def.en }),
-          def.dow === today ? h("span", { class: "badge badge-today", text: "今日" }) : null,
-          day.isDummy ? h("span", { class: "badge badge-dummy", text: "仮データ" }) : null
-        ]),
-        h("p", { class: "day-meta", text: "大問3つ・全" + st.total + "問（約30分）" }),
-        h("div", { class: "bar", "aria-hidden": "true", style: "--p:" + Math.round(st.done / st.total * 100) + "%" }, h("span")),
-        h("p", { class: "day-status", text: status }),
-        h("span", { class: "day-chev", "aria-hidden": "true", text: "›" })
-      ]));
-      list.appendChild(li);
-    });
-
     var page = h("div", { class: "page" });
     page.appendChild(h("div", { class: "home-top" }, [
       h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定")
@@ -370,60 +265,56 @@
     page.appendChild(h("header", { class: "hero" }, [
       h("p", { class: "eyebrow", text: "ENGLISH LISTENING" }),
       h("h1", { class: "hero-title", tabindex: "-1", "data-focus": "", text: "ListenUp" }),
-      h("p", { class: "hero-sub", text: "英語リスニング練習。曜日を選んで始めましょう。" })
+      h("p", { class: "hero-sub", text: "英語リスニング練習。レベルを選んで、聞きたい問題の題名を押してください。" })
     ]));
 
     if (!Speech || !Speech.supported) {
       page.appendChild(h("div", { class: "notice is-error", role: "alert", text:
         "このブラウザは音声の読み上げに対応していません。Chrome や Safari の最新版でお試しください。" }));
     }
-    if (anyDummy) {
-      page.appendChild(h("div", { class: "notice", text:
-        "いまは動作確認用の仮データです。本番の問題データに差し替えると、この表示は消えます。" }));
-    }
-    var label = dataInfo.weekLabel;
-    if (label) page.appendChild(h("p", { class: "week-label", text: label }));
     if (saveFailed) page.appendChild(saveNotice());
-    page.appendChild(list);
+    page.appendChild(h("nav", { class: "toc", "aria-label": "レベルの目次" }, LEVELS.map(function (def) {
+      // 同じ目次を続けて押しても移動できるように、押すたびにスクロールする
+      return h("a", { href: "#/level/" + def.n, onclick: function () {
+        var el = document.getElementById("level-" + def.n);
+        if (el && location.hash === "#/level/" + def.n) el.scrollIntoView();
+      } }, [h("strong", { text: "Level " + def.n }), h("span", { text: def.note })]);
+    })));
+    LEVELS.forEach(function (def) { page.appendChild(buildLevel(def)); });
     page.appendChild(h("p", { class: "home-note", text:
       "音声は、お使いの端末の読み上げ機能で再生します。「再生」ボタンを押したときだけ流れ、何度でも聞き直せます。回答の記録は、この端末のブラウザに保存されます。" }));
     return page;
   }
 
-  /* ================= 問題画面 ================= */
-
-  function buildProgress(dayKey, day, current) {
-    var nav = h("nav", { class: "progress", "aria-label": "問題の進み具合" });
-    [0, 1, 2].forEach(function (si) {
-      var items = day.flat.filter(function (it) { return it.secIndex === si; });
-      var dots = h("div", { class: "pdots" });
-      items.forEach(function (it) {
-        var r = peekRec(dayKey, it.q.id);
-        var cls = "dot";
-        var mark = "";
-        var stateText = "未回答";
+  function buildLevel(def) {
+    var list = dataInfo.levels[def.n] || [];
+    var box = h("section", { class: "level", id: "level-" + def.n }, [
+      h("h2", { tabindex: "-1" }, ["Level " + def.n, h("small", { text: def.note })])
+    ]);
+    if (!list.length) box.appendChild(h("p", { class: "level-empty", text: "問題は準備中です。" }));
+    Object.keys(TYPES).forEach(function (type) {
+      var items = list.filter(function (it) { return it.q.type === type; });
+      if (!items.length) return;
+      box.appendChild(h("h3", { text: TYPES[type] }));
+      box.appendChild(h("ul", { class: "qlist" }, items.map(function (it) {
+        var r = peekRec(def.n, it.q.id);
+        var mark = "", label = "未回答", cls = "qmark";
         if (r && r.choice !== null) {
-          if (r.choice === it.q.answer) { cls += " is-correct"; mark = "✓"; stateText = "正解"; }
-          else { cls += " is-wrong"; mark = "✕"; stateText = "不正解"; }
-        } else if (r && r.revealed) {
-          cls += " is-viewed"; mark = "–"; stateText = "答えを確認";
-        }
-        if (it.no === current) cls += " is-current";
-        dots.appendChild(h("a", {
-          class: cls,
-          href: "#/day/" + dayKey + "/" + it.no,
-          "aria-label": "問題" + it.no + "（大問" + it.secNumber + "）：" + stateText,
-          "aria-current": it.no === current ? "step" : null,
-          text: String(it.no) + mark
-        }));
-      });
-      nav.appendChild(h("div", { class: "pgroup", style: "flex:" + items.length + " 1 0" }, [
-        h("span", { class: "plabel", text: "大問" + (si + 1) }),
-        dots
-      ]));
+          var ok = r.choice === it.q.answer;
+          mark = ok ? "○" : "×"; label = ok ? "正解" : "不正解"; cls += ok ? " ok" : " ng";
+        } else if (r && r.revealed) { mark = "–"; label = "答えを確認"; }
+        return h("li", null, h("a", { href: "#/q/" + it.q.id }, [
+          h("span", { class: "qno", text: it.no }),
+          h("span", { class: "qtitle", text: it.q.title }),
+          h("span", { class: cls, "aria-hidden": "true", text: mark }),
+          h("span", { class: "sr-only", text: label })
+        ]));
+      })));
     });
-    return nav;
+    return box;
   }
+
+  /* ================= 問題画面 ================= */
 
   function buildTranscript(q) {
     var speakers = {};
@@ -450,21 +341,17 @@
     return box;
   }
 
-  function renderQuestion(dayKey, n) {
-    var day = dataInfo.days[dayKey];
-    if (!day) return null;
-    var total = day.flat.length;
-    n = Math.min(Math.max(n, 1), total);
-    var it = day.flat[n - 1];
+  function renderQuestion(id) {
+    var it = dataInfo.byId[id];
+    if (!it) return null;
+    var dayKey = it.level;
+    var list_ = dataInfo.levels[it.level];
     var q = it.q;
-    var sec = it.section;
     var rec = getRec(dayKey, q.id);
     var answered = rec.choice !== null;
     var locked = answered || rec.revealed;
-    var defaults = SECTION_DEFAULTS[it.secNumber];
-    var inSection = day.flat.filter(function (x) { return x.secIndex === it.secIndex; }).length;
 
-    document.title = day.def.ja + " 問" + n + "｜ListenUp";
+    document.title = q.title + "｜ListenUp";
 
     /* 選択肢 */
     var list = h("ul", { class: "choices" });
@@ -485,7 +372,7 @@
           type: "button",
           "aria-pressed": isChosen ? "true" : "false",
           "aria-disabled": locked ? "true" : null,
-          onclick: function () { choose(dayKey, day, it, i); }
+          onclick: function () { choose(dayKey, it, i); }
         }, [
           h("span", { class: "letter", "aria-hidden": "true", text: LETTERS[i] }),
           h("span", { class: "ctext" }, [
@@ -533,11 +420,11 @@
 
     var card = h("section", { class: "qcard" }, [
       h("div", { class: "sec-head" }, [
-        h("span", { class: "chip", text: "大問 " + it.secNumber }),
-        h("span", { class: "sec-title", text: sec.title || defaults.title }),
-        h("span", { class: "qnum", text: "問 " + (it.qIndex + 1) + " / " + inSection })
+        h("span", { class: "chip", text: TYPES[q.type] }),
+        h("span", { class: "sec-title", text: q.title }),
+        h("span", { class: "qnum", text: it.no })
       ]),
-      h("p", { class: "instruction", text: sec.instruction || defaults.instruction }),
+      h("p", { class: "instruction", text: "音声を聞いて、質問の答えとして最も適切なものを選びましょう。" }),
       h("div", { class: "audio" }, [
         h("button", { id: "play-btn", class: "play", type: "button", onclick: function () { togglePlay(q); } }, [
           h("span", { class: "play-ico", "aria-hidden": "true" }),
@@ -553,22 +440,23 @@
       rec.revealed ? buildTranscript(q) : null
     ]);
 
-    var prev = n > 1
-      ? h("a", { class: "btn btn-secondary", href: "#/day/" + dayKey + "/" + (n - 1), text: "‹ 前の問題" })
-      : h("a", { class: "btn btn-secondary", href: "#/", text: "曜日選択へ" });
-    var next = n < total
-      ? h("a", { class: "btn btn-primary", href: "#/day/" + dayKey + "/" + (n + 1), text: "次の問題 ›" })
-      : h("a", { class: "btn btn-primary", href: "#/day/" + dayKey + "/result", text: "結果を見る ›" });
+    var back = "#/level/" + it.level;
+    var before = list_[it.index - 1], after = list_[it.index + 1];
+    var prev = before
+      ? h("a", { class: "btn btn-secondary", href: "#/q/" + before.q.id, text: "‹ 前の問題" })
+      : h("a", { class: "btn btn-secondary", href: back, text: "一覧へ" });
+    var next = after
+      ? h("a", { class: "btn btn-primary", href: "#/q/" + after.q.id, text: "次の問題 ›" })
+      : h("a", { class: "btn btn-primary", href: back, text: "一覧へ" });
 
     return h("div", { class: "wrap" }, [
       h("div", { class: "page has-navbar" }, [
         h("div", { class: "topbar" }, [
-          h("a", { class: "btn-ghost", href: "#/" }, "‹ 曜日選択"),
-          h("h1", { class: "topbar-title", tabindex: "-1", "data-focus": "", text: day.def.ja + (day.isDummy ? "（仮）" : "") }),
+          h("a", { class: "btn-ghost", href: back }, "‹ 一覧へ"),
+          h("h1", { class: "topbar-title", tabindex: "-1", "data-focus": "", text: "Level " + it.level }),
           h("button", { class: "btn-ghost", type: "button", onclick: openSettings, "aria-label": "音声の設定" }, "⚙ 設定")
         ]),
         saveNotice(),
-        buildProgress(dayKey, day, n),
         card
       ]),
       h("div", { class: "navbar" }, h("div", { class: "navbar-in" }, [prev, next]))
@@ -577,7 +465,7 @@
 
   /* ================= 操作 ================= */
 
-  function choose(dayKey, day, it, i) {
+  function choose(dayKey, it, i) {
     var rec = getRec(dayKey, it.q.id);
     if (rec.choice !== null || rec.revealed) return;
     rec.choice = i;
@@ -651,65 +539,6 @@
   }
 
   var lastAudioError = null;
-
-  /* ================= 結果画面 ================= */
-
-  function renderResult(dayKey) {
-    var day = dataInfo.days[dayKey];
-    if (!day) return null;
-    document.title = day.def.ja + " 結果｜ListenUp";
-    var st = dayStats(dayKey, day);
-    var unanswered = st.total - st.answered;
-
-    var msg;
-    if (st.answered === 0) msg = "まだ回答がありません。問題に戻って始めましょう。";
-    else if (st.correct >= 6) msg = "すばらしい出来です！";
-    else if (st.correct >= 4) msg = "よくできました。聞き直して確認しましょう。";
-    else msg = "くり返し聞いて、少しずつ慣れていきましょう。";
-
-    var rows = h("ul", { class: "result-rows" });
-    [0, 1, 2].forEach(function (si) {
-      var items = day.flat.filter(function (x) { return x.secIndex === si; });
-      var c = 0;
-      items.forEach(function (x) {
-        var r = peekRec(dayKey, x.q.id);
-        if (r && r.choice === x.q.answer) c += 1;
-      });
-      rows.appendChild(h("li", null, [
-        h("span", { text: "大問" + (si + 1) + "　" + (day.flat.filter(function (x) { return x.secIndex === si; })[0].section.title || SECTION_DEFAULTS[si + 1].title) }),
-        h("span", { text: c + " / " + items.length })
-      ]));
-    });
-
-    var actions = h("div", { class: "result-actions" });
-    var resume = firstUndone(dayKey, day);
-    if (resume) {
-      actions.appendChild(h("a", { class: "btn btn-primary btn-block", href: "#/day/" + dayKey + "/" + resume },
-        "未回答の問題へ（問" + resume + "）"));
-    }
-    actions.appendChild(h("button", {
-      class: "btn btn-secondary btn-block", type: "button",
-      onclick: function () { delete answers[dayKey]; persist(dayKey, day.flat.map(function (it) { return it.q.id; })); location.hash = "#/day/" + dayKey + "/1"; }
-    }, "この日をもう一度やる"));
-    actions.appendChild(h("a", { class: "btn btn-quiet btn-block", href: "#/" }, "曜日選択へ"));
-
-    return h("div", { class: "page" }, [
-      h("div", { class: "topbar" }, [
-        h("a", { class: "btn-ghost", href: "#/day/" + dayKey + "/" + day.flat.length }, "‹ 問題にもどる"),
-        h("h1", { class: "topbar-title", tabindex: "-1", "data-focus": "", text: day.def.ja + "の結果" }),
-        h("span")
-      ]),
-      h("section", { class: "result-card" }, [
-        h("p", { class: "result-score" }, [String(st.correct), h("small", { text: "/ " + st.total + " 問正解" })]),
-        h("p", { class: "result-msg", text: msg }),
-        unanswered > 0 && st.answered > 0
-          ? h("p", { class: "result-msg", text: "未回答・答えを見た問題：" + unanswered + " 問" })
-          : null,
-        rows,
-        actions
-      ])
-    ]);
-  }
 
   /* ================= 音声の設定 ================= */
 
@@ -848,10 +677,10 @@
     window.addEventListener("pagehide", function () { if (Speech) Speech.stop(); });
   }
 
-  // 問題データ(window.LISTENING_DATA)は、このファイルより先に読み込む（index.html の順番）。
+  // 問題データ(window.LISTENUP_LEVELS)は、このファイルより先に読み込む（index.html の順番）。
   function start() {
     setupListeners();
-    dataInfo = validateData(window.LISTENING_DATA);
+    dataInfo = validateData(window.LISTENUP_LEVELS);
     loadSaved();
     render();
   }
