@@ -10,13 +10,13 @@
   "use strict";
 
   var LEVELS = [
-    { n: 1, note: "中学1年程度" },
-    { n: 2, note: "中学2年程度" },
-    { n: 3, note: "中学3年程度" },
-    { n: 4, note: "高校1〜2年程度" },
-    { n: 5, note: "高校卒業程度" }
+    { n: 1, note: "中学1年程度", desc: "自己紹介や学校生活など、身近な話題の短い英文を聞きます。" },
+    { n: 2, note: "中学2年程度", desc: "予定や週末の出来事など、日常のやり取りを聞きます。" },
+    { n: 3, note: "中学3年程度", desc: "学校行事や旅行など、少し長めの会話や説明を聞きます。" },
+    { n: 4, note: "高校1〜2年程度", desc: "アナウンスや体験談など、まとまった内容を聞き取ります。" },
+    { n: 5, note: "高校卒業程度", desc: "社会的な話題も含む、情報量の多い英文を聞きます。" }
   ];
-  var TYPES = { conversation: "会話", talk: "説明文" };
+  var TYPES = { conversation: "会話文", talk: "説明文" };
   var LETTERS = ["A", "B", "C", "D"];
   var SETTINGS_KEY = "listenup:settings:v1";
   var ANSWERS_KEY = "listenup:answers:v1";
@@ -265,10 +265,7 @@
     page.appendChild(buildHeader());
     page.appendChild(h("div", { class: "hero" }, [
       h("h1", { class: "hero-title home-title", tabindex: "-1", "data-focus": "" }, [h("span", { text: "無料のレベル別" }), h("span", { text: "リスニング練習" })]),
-      h("p", { class: "hero-sub home-sub" }, [
-        h("span", { text: "中学1年〜高校卒業程度の5レベル。ログインは不要です。" }),
-        h("span", { text: "レベルを選んで、問題の題名を押してください。" })
-      ])
+      h("p", { class: "hero-sub home-sub", text: "中学1年から高校卒業程度まで、5つのレベルで英語を聞く力を練習できます。音声は何度でも聞き直せます。レベルを選んで、聞きたい問題の題名を押してください。" })
     ]));
 
     if (!Speech || !Speech.supported) {
@@ -276,12 +273,18 @@
         "このブラウザは音声の読み上げに対応していません。Chrome や Safari の最新版でお試しください。" }));
     }
     if (saveFailed) page.appendChild(saveNotice());
+    page.appendChild(h("h2", { class: "toc-title" }, [
+      h("span", { class: "toc-icon", "aria-hidden": "true" }), "レベル選択"
+    ]));
     page.appendChild(h("nav", { class: "toc", "aria-label": "レベルの目次" }, LEVELS.map(function (def) {
       // 同じ目次を続けて押しても移動できるように、押すたびにスクロールする
       return h("a", { href: "#/level/" + def.n, onclick: function () {
         var el = document.getElementById("level-" + def.n);
         if (el && location.hash === "#/level/" + def.n) scrollToLevel(el);
-      } }, [levelIcon(def.n), h("strong", { text: "Level " + def.n }), h("span", { text: def.note })]);
+      } }, [
+        h("span", { class: "toc-head" }, [h("strong", { text: "Level " + def.n }), h("span", { class: "toc-note", text: def.note })]),
+        h("span", { class: "toc-desc", text: def.desc })
+      ]);
     })));
     LEVELS.forEach(function (def) { page.appendChild(buildLevel(def)); });
     page.appendChild(h("p", { class: "home-note", text:
@@ -345,6 +348,7 @@
     var box = h("section", { class: "level", id: "level-" + def.n }, [
       h("h2", { tabindex: "-1" }, [levelIcon(def.n), "Level " + def.n, h("small", { text: def.note })])
     ]);
+    box.appendChild(h("p", { class: "level-desc", text: def.desc }));
     if (!list.length) box.appendChild(h("p", { class: "level-empty", text: "問題は準備中です。" }));
     Object.keys(TYPES).forEach(function (type) {
       var items = list.filter(function (it) { return it.q.type === type; });
