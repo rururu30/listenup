@@ -798,11 +798,11 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 }
 .site-head::before {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background-color: #dce6ff; transition: background-color 0.4s ease;
+  background-color: #ffd6da; transition: background-color 0.4s ease;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 @media (hover: hover) {
-  .site-head:not(:hover):not(:focus-within)::before { background-color: rgba(220, 230, 255, 0.65); }
+  .site-head:not(:hover):not(:focus-within)::before { background-color: rgba(255, 214, 218, 0.65); }
 }
 
 /* ヘッダーのボタン：下線が左から右へ伸びる */
@@ -842,14 +842,10 @@ html, body { overflow-x: clip; }
   .site-nav .btn-ghost::after { left: 6px; right: 6px; }
 }
 
-/* ---------- 背景の淡い色の丸 ---------- */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(circle 220px at 0% 18%, rgba(90, 190, 255, 0.38), transparent 100%),
-    radial-gradient(circle 200px at 100% 30%, rgba(255, 210, 70, 0.36), transparent 100%),
-    radial-gradient(circle 230px at 8% 78%, rgba(255, 120, 170, 0.24), transparent 100%),
-    radial-gradient(circle 240px at 96% 92%, rgba(120, 220, 190, 0.28), transparent 100%);
+/* ---------- 見出し下の波線とヘッドホン ---------- */
+.home-title::after {
+  content: ""; display: block; width: min(340px, 94%); aspect-ratio: 340 / 64; margin: 10px auto 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20340%2064%27%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%27340%27%20y1%3D%270%27%20y2%3D%270%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20stop-color%3D%27%232f7bff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff4f7b%27/%3E%3C/linearGradient%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%2040.0%20L8%2039.2%20L10%2038.4%20L12%2037.6%20L14%2036.8%20L16%2036.3%20L18%2036.1%20L20%2036.1%20L22%2036.4%20L24%2037.1%20L26%2038.1%20L28%2039.3%20L30%2040.7%20L32%2042.1%20L34%2043.5%20L36%2044.7%20L38%2045.6%20L40%2046.1%20L42%2046.2%20L44%2045.8%20L46%2044.9%20L48%2043.6%20L50%2041.9%20L52%2040.0%20L54%2038.0%20L56%2036.0%20L58%2034.2%20L60%2032.8%20L62%2031.8%20L64%2031.5%20L66%2031.8%20L68%2032.7%20L70%2034.2%20L72%2036.3%20L74%2038.7%20L76%2041.3%20L78%2044.0%20L80%2046.4%20L82%2048.5%20L84%2049.9%20L86%2050.7%20L88%2050.7%20L90%2049.8%20L92%2048.0%20L94%2045.7%20L96%2043.0%20L98%2040.0%20L100%2037.0%20L102%2034.3%20L104%2032.0%20L106%2030.2%20L108%2029.2%20L110%2029.0%20L112%2029.6%20L114%2031.0%20L116%2033.1%20L118%2035.6%20L120%2038.5%20L122%2041.5%20L124%2044.4%20L126%2046.9%20L128%2049.0%20L130%2050.4%20L132%2051.0%20L134%2050.8%20L136%2049.8%20L138%2048.0%20L140%2045.7%20L142%2043.0%20L144%2040.0%20L146%2037.0%20L148%2034.3%20L150%2032.0%20L152%2030.2%20L154%2029.2%20L156%2029.0%20L158%2029.6%20L160%2031.0%20L162%2033.1%20L164%2035.6%20L166%2038.5%20L168%2041.5%20L170%2044.4%20L172%2046.9%20L174%2049.0%20L176%2050.4%20L178%2051.0%20L180%2050.8%20L182%2049.8%20L184%2048.0%20L186%2045.7%20L188%2043.0%20L190%2040.0%20L192%2037.0%20L194%2034.3%20L196%2032.0%20L198%2030.2%20L200%2029.2%20L202%2029.0%20L204%2029.6%20L206%2031.0%20L208%2033.1%20L210%2035.6%20L212%2038.5%20L214%2041.5%20L216%2044.4%20L218%2046.9%20L220%2049.0%20L222%2050.4%20L224%2051.0%20L226%2050.8%20L228%2049.8%20L230%2048.0%20L232%2045.7%20L234%2043.0%20L236%2040.0%20L238%2037.0%20L240%2034.3%20L242%2032.0%20L244%2030.2%20L246%2029.2%20L248%2029.0%20L250%2029.6%20L252%2031.0%20L254%2033.1%20L256%2035.6%20L258%2038.5%20L260%2041.4%20L262%2043.7%20L264%2045.2%20L266%2046.0%20L268%2046.0%20L270%2045.5%20L272%2044.5%20L274%2043.3%20L276%2042.0%20L278%2041.0%20L280%2040.2%20L282%2040.0%27/%3E%3Cpath%20stroke-width%3D%274%27%20d%3D%27M288%2036V30C288%202%20332%202%20332%2030V36%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23ff4f7b%27%3E%3Crect%20x%3D%27281%27%20y%3D%2731%27%20width%3D%2712%27%20height%3D%2721%27%20rx%3D%276%27/%3E%3Crect%20x%3D%27327%27%20y%3D%2731%27%20width%3D%2712%27%20height%3D%2721%27%20rx%3D%276%27/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ---------- ヘッダーを少し大きく ---------- */
@@ -868,3 +864,15 @@ body::before {
   .site-nav .btn-ghost { font-size: 0.72rem; padding: 8px 3px; }
   .site-nav .btn-ghost::after { left: 3px; right: 3px; }
 }
+
+/* ---------- 説明文（2行・黒） ---------- */
+.site-head + .hero .home-sub { max-width: none; color: #000; font-size: min(0.95rem, 3.35vw); }
+.home-sub span { display: block; white-space: nowrap; }
+
+/* ---------- レベルのアイコンを入れる場所 ---------- */
+/* 画像ができたら、例のように指定する：
+   .level-icon[data-level="1"] { background: url(../images/level1.png) center / cover; } */
+.level-icon { flex: none; display: inline-block; width: 36px; height: 36px; border-radius: 8px; background: #e8e8e2; }
+.toc a { grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; align-content: center; align-items: center; }
+.toc .level-icon { grid-row: span 2; }
+.level h2 .level-icon { vertical-align: middle; margin-right: 10px; }
