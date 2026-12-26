@@ -755,3 +755,13 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 .qmark { font-weight: 700; color: var(--mute); }
 .qmark.ok { color: var(--ok); }
 .qmark.ng { color: var(--ng); }
+
+/* ---------- 問題ページ ---------- */
+.qcard + .qcard { margin-top: 16px; }
+.step-title { margin: 8px 0; font-size: 1.1rem; color: var(--ink); }
+.rates { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.rates button { min-width: 72px; min-height: 44px; border: 0; border-radius: var(--r-full); background: var(--card); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.rates button[aria-pressed="true"] { background: var(--ink); color: var(--canvas); }
+.review-head { margin-top: 16px; font-size: 0.85rem; color: var(--mute); }
+.words div { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0; }
+.words dt { font-weight: 700; color: var(--ink); }
