@@ -274,7 +274,7 @@
     }
     if (saveFailed) page.appendChild(saveNotice());
     page.appendChild(h("h2", { class: "toc-title" }, [
-      h("span", { class: "toc-icon", "aria-hidden": "true" }), "レベル選択"
+      h("span", { class: "toc-icon", "aria-hidden": "true" }), "目次"
     ]));
     page.appendChild(h("nav", { class: "toc", "aria-label": "レベルの目次" }, LEVELS.map(function (def) {
       // 同じ目次を続けて押しても移動できるように、押すたびにスクロールする
@@ -282,8 +282,8 @@
         var el = document.getElementById("level-" + def.n);
         if (el && location.hash === "#/level/" + def.n) scrollToLevel(el);
       } }, [
-        h("span", { class: "toc-head" }, [h("strong", { text: "Level " + def.n }), h("span", { class: "toc-note", text: def.note })]),
-        h("span", { class: "toc-desc", text: def.desc })
+        h("span", { class: "toc-head" }, [h("strong", { text: "Level " + def.n })]),
+        h("span", { class: "toc-desc", text: def.note + "。" + def.desc })
       ]);
     })));
     LEVELS.forEach(function (def) { page.appendChild(buildLevel(def)); });
