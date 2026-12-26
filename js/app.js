@@ -3,8 +3,8 @@
  *
  * 問題データは data/questions.js（window.LISTENING_DATA）から読み込む。
  * 音声は js/speech.js（window.Speech）が担当する。
- * 回答の記録は Supabase の answers テーブルに保存する（SUPABASE_ANSWERS.sql 参照）。
- * 保存に失敗しても、画面を開いている間は回答を保持して動き続ける。
+ * 回答の記録はブラウザの localStorage に、問題IDごとに保存する。
+ * 保存できない環境でも、画面を開いている間は回答を保持して動き続ける。
  */
 (function () {
   "use strict";
@@ -24,6 +24,7 @@
   };
   var LETTERS = ["A", "B", "C", "D"];
   var SETTINGS_KEY = "listenup:settings:v1";
+  var ANSWERS_KEY = "listenup:answers:v1";
 
   var Speech = window.Speech;
   var root = document.getElementById("app");
@@ -32,14 +33,8 @@
   var dataInfo = { errors: [], days: {}, weekLabel: "" };
   var liveRegion = null;
   var dialog = null;
-  var session = null;          // ログイン中の情報 { email, onLogout }
-  var active = false;          // ログイン後に start() されたときだけ true
   var listenersReady = false;
-  var store = null;            // 保存先 { client, userId }
-  var weekKey = "";            // 週ごとに回答を分けるための鍵（weekLabel）
-  var loading = false;         // 保存済みの回答を読み込み中か
-  var syncError = false;       // 保存・読み込みに失敗したか
-  var loadId = 0;              // 古い読み込み結果を捨てるための番号
+  var saveFailed = false;      // 回答をブラウザに保存・読み込みできなかったか
 
   /* ================= 小さな道具 ================= */
 
@@ -210,72 +205,53 @@
     return s;
   }
 
-  /* ================= 回答の保存（Supabase） ================= */
+  /* ================= 回答の保存（localStorage） ================= */
 
-  function setSyncError(v) {
-    if (syncError === v) return;
-    syncError = v;
-    if (active) render({ keepScroll: true });
-  }
-
-  function watch(p) {
-    p.then(function (res) {
-      setSyncError(!!(res && res.error));
-    }, function () { setSyncError(true); });
-  }
-
-  // 1問ぶんの回答を保存する。未回答に戻っているときは記録を削除する。
-  function persist(dayKey, qid) {
-    if (!store) return;
-    var rec = peekRec(dayKey, qid);
-    var t = store.client.from("answers");
-    if (!rec || (rec.choice === null && !rec.revealed)) {
-      watch(t.delete().eq("user_id", store.userId).eq("week", weekKey).eq("question_id", qid));
-    } else {
-      watch(t.upsert({
-        user_id: store.userId,
-        week: weekKey,
-        question_id: qid,
-        choice: rec.choice,
-        revealed: rec.revealed
-      }, { onConflict: "user_id,week,question_id" }));
+  // 保存してある記録を { 問題ID: { choice, revealed } } の形で返す
+  function readStore() {
+    try {
+      var v = JSON.parse(localStorage.getItem(ANSWERS_KEY) || "{}");
+      return v && typeof v === "object" ? v : {};
+    } catch (e) {
+      saveFailed = true;
+      return {};
     }
   }
 
-  function persistDayReset(day) {
-    if (!store) return;
-    var ids = day.flat.map(function (it) { return it.q.id; });
-    watch(store.client.from("answers").delete()
-      .eq("user_id", store.userId).eq("week", weekKey).in("question_id", ids));
+  // 指定した問題の記録を保存する。未回答に戻っている問題は記録を削除する。
+  // 書く直前に読み直すので、別のタブで解いた他の問題の記録は消えない。
+  function persist(dayKey, qids) {
+    var all = readStore();
+    qids.forEach(function (qid) {
+      var r = peekRec(dayKey, qid);
+      if (r && (r.choice !== null || r.revealed)) all[qid] = { choice: r.choice, revealed: r.revealed };
+      else delete all[qid];
+    });
+    try {
+      localStorage.setItem(ANSWERS_KEY, JSON.stringify(all));
+      saveFailed = false;
+    } catch (e) {
+      saveFailed = true;
+    }
   }
 
-  // 保存済みの回答を読み込んで answers に入れる
-  function loadSaved(myId) {
-    var qidToDay = {};
+  function loadSaved() {
+    var all = readStore();
     Object.keys(dataInfo.days).forEach(function (dk) {
-      dataInfo.days[dk].flat.forEach(function (it) { qidToDay[it.q.id] = dk; });
-    });
-    var done = function (rows, failed) {
-      if (myId !== loadId || !active) return;
-      (rows || []).forEach(function (r) {
-        var dk = qidToDay[r.question_id];
-        if (!dk) return;
-        if (!answers[dk]) answers[dk] = {};
-        answers[dk][r.question_id] = {
-          choice: typeof r.choice === "number" ? r.choice : null,
-          revealed: r.revealed === true
-        };
+      dataInfo.days[dk].flat.forEach(function (it) {
+        var r = all[it.q.id];
+        if (!r) return;
+        var c = r.choice;
+        var rec = getRec(dk, it.q.id);
+        rec.choice = (c === 0 || c === 1 || c === 2 || c === 3) ? c : null;
+        rec.revealed = r.revealed === true;
       });
-      syncError = failed;
-      loading = false;
-      render();
-    };
-    store.client.from("answers").select("question_id,choice,revealed")
-      .eq("user_id", store.userId).eq("week", weekKey)
-      .then(function (res) {
-        if (res && res.error) done(null, true);
-        else done(res && res.data, false);
-      }, function () { done(null, true); });
+    });
+  }
+
+  function saveNotice() {
+    return saveFailed ? h("div", { class: "notice is-error", role: "alert", text:
+      "このブラウザでは回答の記録を保存できません。ページを閉じると記録が消えます。" }) : null;
   }
 
   function firstUndone(dayKey, day) {
@@ -299,18 +275,12 @@
   }
 
   function render(opts) {
-    if (!active) return;
     var keep = !!(opts && opts.keepScroll);
     var y = window.scrollY || 0;
     var r = parseRoute();
     var node = null;
 
-    if (loading) {
-      node = h("div", { class: "page" }, [
-        h("h1", { class: "hero-title", tabindex: "-1", "data-focus": "", text: "ListenUp" }),
-        h("p", { class: "hero-sub", role: "status", text: "回答の記録を読み込んでいます…" })
-      ]);
-    } else if (dataInfo.errors.length) {
+    if (dataInfo.errors.length) {
       node = renderDataError();
     } else if (r.name === "question") {
       node = renderQuestion(r.day, r.n);
@@ -347,11 +317,6 @@
       ]),
       h("p", { class: "home-note", text: "形式の説明は data/DATA_FORMAT.md にあります。" })
     ]);
-  }
-
-  function syncNotice() {
-    return h("div", { class: "notice is-error", role: "alert", text:
-      "回答の記録を保存・読み込みできませんでした。画面を閉じると記録が消えます。通信状況と、Supabaseの answers テーブルの設定（SUPABASE_ANSWERS.sql）をご確認ください。" });
   }
 
   function renderHome() {
@@ -400,36 +365,28 @@
 
     var page = h("div", { class: "page" });
     page.appendChild(h("div", { class: "home-top" }, [
-      session && session.email
-        ? h("span", { class: "user-chip", title: session.email, text: session.email })
-        : h("span"),
-      h("div", { class: "home-actions" }, [
-        h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定"),
-        session && typeof session.onLogout === "function"
-          ? h("button", { class: "btn-ghost", type: "button", onclick: function () { session.onLogout(); } }, "ログアウト")
-          : null
-      ])
+      h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定")
     ]));
     page.appendChild(h("header", { class: "hero" }, [
       h("p", { class: "eyebrow", text: "ENGLISH LISTENING" }),
       h("h1", { class: "hero-title", tabindex: "-1", "data-focus": "", text: "ListenUp" }),
-      h("p", { class: "hero-sub", text: "英語リスニング練習。英検2級・共通テストをめやすにした、1日約30分のリスニングです。曜日を選んで始めましょう。" })
+      h("p", { class: "hero-sub", text: "英語リスニング練習。曜日を選んで始めましょう。" })
     ]));
 
     if (!Speech || !Speech.supported) {
       page.appendChild(h("div", { class: "notice is-error", role: "alert", text:
         "このブラウザは音声の読み上げに対応していません。Chrome や Safari の最新版でお試しください。" }));
     }
-    if (syncError) page.appendChild(syncNotice());
     if (anyDummy) {
       page.appendChild(h("div", { class: "notice", text:
         "いまは動作確認用の仮データです。本番の問題データに差し替えると、この表示は消えます。" }));
     }
     var label = dataInfo.weekLabel;
     if (label) page.appendChild(h("p", { class: "week-label", text: label }));
+    if (saveFailed) page.appendChild(saveNotice());
     page.appendChild(list);
     page.appendChild(h("p", { class: "home-note", text:
-      "音声は、お使いの端末の読み上げ機能で再生します。「再生」ボタンを押したときだけ流れ、何度でも聞き直せます。" }));
+      "音声は、お使いの端末の読み上げ機能で再生します。「再生」ボタンを押したときだけ流れ、何度でも聞き直せます。回答の記録は、この端末のブラウザに保存されます。" }));
     return page;
   }
 
@@ -610,7 +567,7 @@
           h("h1", { class: "topbar-title", tabindex: "-1", "data-focus": "", text: day.def.ja + (day.isDummy ? "（仮）" : "") }),
           h("button", { class: "btn-ghost", type: "button", onclick: openSettings, "aria-label": "音声の設定" }, "⚙ 設定")
         ]),
-        syncError ? syncNotice() : null,
+        saveNotice(),
         buildProgress(dayKey, day, n),
         card
       ]),
@@ -624,7 +581,7 @@
     var rec = getRec(dayKey, it.q.id);
     if (rec.choice !== null || rec.revealed) return;
     rec.choice = i;
-    persist(dayKey, it.q.id);
+    persist(dayKey, [it.q.id]);
     var ok = i === it.q.answer;
     render({ keepScroll: true });
     announce(ok ? "正解です。" : "不正解です。正解は " + LETTERS[it.q.answer] + " です。");
@@ -637,14 +594,14 @@
   function reveal(dayKey, q) {
     var rec = getRec(dayKey, q.id);
     rec.revealed = true;
-    persist(dayKey, q.id);
+    persist(dayKey, [q.id]);
     render({ keepScroll: true });
     announce("答えと英文、日本語訳を表示しました。");
   }
 
   function retry(dayKey, q) {
     if (answers[dayKey]) delete answers[dayKey][q.id];
-    persist(dayKey, q.id);
+    persist(dayKey, [q.id]);
     render({ keepScroll: true });
     announce("この問題をやり直せます。");
   }
@@ -732,7 +689,7 @@
     }
     actions.appendChild(h("button", {
       class: "btn btn-secondary btn-block", type: "button",
-      onclick: function () { delete answers[dayKey]; persistDayReset(day); location.hash = "#/day/" + dayKey + "/1"; }
+      onclick: function () { delete answers[dayKey]; persist(dayKey, day.flat.map(function (it) { return it.q.id; })); location.hash = "#/day/" + dayKey + "/1"; }
     }, "この日をもう一度やる"));
     actions.appendChild(h("a", { class: "btn btn-quiet btn-block", href: "#/" }, "曜日選択へ"));
 
@@ -869,7 +826,6 @@
     document.body.appendChild(liveRegion);
 
     window.addEventListener("hashchange", function () {
-      if (!active) return;
       if (Speech) Speech.stop();
       lastAudioError = null;
       render();
@@ -892,48 +848,13 @@
     window.addEventListener("pagehide", function () { if (Speech) Speech.stop(); });
   }
 
-  // ログイン後に auth.js から呼ばれる。問題データ(window.LISTENING_DATA)は読み込み済みであること。
-  function start(info) {
-    session = info || {};
+  // 問題データ(window.LISTENING_DATA)は、このファイルより先に読み込む（index.html の順番）。
+  function start() {
     setupListeners();
-    answers = {};
-    lastAudioError = null;
     dataInfo = validateData(window.LISTENING_DATA);
-    weekKey = dataInfo.weekLabel || "default";
-    store = (info && info.client && info.userId) ? { client: info.client, userId: info.userId } : null;
-    syncError = false;
-    loadId += 1;
-    active = true;
-    if (store && !dataInfo.errors.length) {
-      loading = true;
-      render();
-      loadSaved(loadId);
-    } else {
-      loading = false;
-      render();
-    }
+    loadSaved();
+    render();
   }
 
-  // ログアウト時・ログイン切れ時に呼ばれる。画面と回答の記録をすべて消す。
-  function stop() {
-    active = false;
-    loadId += 1;
-    loading = false;
-    syncError = false;
-    store = null;
-    if (Speech) Speech.stop();
-    answers = {};
-    lastAudioError = null;
-    dataInfo = { errors: [], days: {}, weekLabel: "" };
-    session = null;
-    if (dialog) {
-      try { if (dialog.open && typeof dialog.close === "function") dialog.close(); } catch (e) { /* 無視 */ }
-      dialog.remove();
-      dialog = null;
-    }
-    if (liveRegion) liveRegion.textContent = "";
-    root.replaceChildren();
-  }
-
-  window.ListenUpApp = { start: start, stop: stop };
+  start();
 })();
