@@ -1,6 +1,7 @@
 # 問題データの形式（新形式・schemaVersion 2）
 
-アプリ側の対応はこれからです。現在の `data/questions.js` は旧形式です。
+アプリは `data/level1.js`〜`level5.js` を読み込みます。問題がまだないレベルは `questions` を空の配列にします。
+`tmp5_` で始まる ID は画面確認用の仮の問題です。
 
 ## レベル
 
@@ -43,6 +44,7 @@ window.LISTENUP_LEVELS[1] = {
   "questions": [
     {
       "id": "l1_001",
+      "title": "昨日したこと",
       "type": "conversation",
       "lines": [
         { "speaker": "Man", "gender": "male", "text": "What did you do yesterday?", "ja": "昨日は何をしましたか。" },
@@ -67,6 +69,7 @@ window.LISTENUP_LEVELS[1] = {
 | 項目 | ルール |
 |---|---|
 | `id` | 全レベルで重複しない |
+| `title` | 一覧に表示する日本語の題名。必須。答えが分かる言葉は入れない |
 | `type` | `conversation`（会話）か `talk`（説明文） |
 | `lines` | **1行に1文**。上から順に再生する。1行が音声ファイル1つになる |
 | `speaker` | 同じ人は同じ名前。声の割り当てに使う |
