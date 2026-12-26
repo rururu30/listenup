@@ -1,88 +1,79 @@
-# 問題データの形式（data/questions.js）
+# 問題データの形式（新形式・schemaVersion 2）
 
-アプリは `data/questions.js` だけを問題データとして読み込みます。
-Codex が作った本番データに差し替えるときは、**このファイルを丸ごと置き換える**だけで済みます（画面のコードは触りません）。
+アプリ側の対応はこれからです。現在の `data/questions.js` は旧形式です。
 
-ファイルの形は次のとおりです。先頭の `window.LISTENING_DATA =` と末尾の `;` は変えないでください。
+## レベル
+
+| レベル | 画面の表示名 | 目安 | データファイル |
+|---|---|---|---|
+| 1 | Level 1 | 中学1年程度 | `data/level1.js` |
+| 2 | Level 2 | 中学2年程度 | `data/level2.js` |
+| 3 | Level 3 | 中学3年程度 | `data/level3.js` |
+| 4 | Level 4 | 高校1〜2年程度 | `data/level4.js` |
+| 5 | Level 5 | 高校卒業程度 | `data/level5.js` |
+
+検定試験の名前や級の呼び方は、画面・データ・README のどこにも書きません。
+
+## 構成
+
+- 1レベルは50問（`conversation` 25問、`talk` 25問）
+- 1セットは10問（会話5問、独話5問）、1レベルは5セット
+- 選択肢は全レベル4つ
+
+## ID と音声ファイル名
+
+| 対象 | 形式 | 例 |
+|---|---|---|
+| 問題ID | `l{レベル}_{3桁の番号}` | `l1_001` |
+| 英文の音声 | `{問題ID}_{2桁の文番号}.mp3` | `l1_001_01.mp3` |
+| 質問の音声 | `{問題ID}_q.mp3` | `l1_001_q.mp3` |
+
+- 音声は `audio/l1/` のようにレベル別のフォルダに置きます。
+- ファイル名は ID と文の順番から決まるので、データには書きません。
+- 公開した ID は変えません。削除した問題の番号も再利用しません（回答記録がずれるため）。
+- 英文や文の順番を変えたら、その問題の音声を作り直します。
+
+## ファイルの形
 
 ```js
-window.LISTENING_DATA = {
-  "schemaVersion": 1,
-  "weekLabel": "2026年11月9日〜13日（11月第2週）",     // ホーム画面に表示（省略可）
-  "days": [ /* 月〜金の5日分 */ ]
+window.LISTENUP_LEVELS = window.LISTENUP_LEVELS || {};
+window.LISTENUP_LEVELS[1] = {
+  "schemaVersion": 2,
+  "level": 1,
+  "questions": [
+    {
+      "id": "l1_001",
+      "set": 1,
+      "type": "conversation",
+      "lines": [
+        { "speaker": "Man", "gender": "male", "text": "What did you do yesterday?", "ja": "昨日は何をしましたか。" },
+        { "speaker": "Woman", "gender": "female", "text": "I played tennis with my sister.", "ja": "姉とテニスをしました。" }
+      ],
+      "question": { "text": "What did the woman do yesterday?", "ja": "女性は昨日何をしましたか。" },
+      "choices": [
+        { "text": "She played tennis.", "ja": "テニスをした。" },
+        { "text": "She read a book.", "ja": "本を読んだ。" },
+        { "text": "She cooked dinner.", "ja": "夕食を作った。" },
+        { "text": "She went shopping.", "ja": "買い物に行った。" }
+      ],
+      "answer": 0,
+      "explanation": "女性は「姉とテニスをした」と言っています。"
+    }
+  ]
 };
 ```
 
-## 構成ルール
+## 項目
 
 | 項目 | ルール |
 |---|---|
-| 日 | `mon` `tue` `wed` `thu` `fri` の5日分（各1回ずつ） |
-| 1日の大問 | 3つ（`sections` の順に大問1・2・3） |
-| 問題数 | 大問1＝3問、大問2＝2問、大問3＝2問（計7問） |
-| 選択肢 | 必ず4つ（A〜D）。`answer` は 0〜3 の番号（0=A, 1=B, 2=C, 3=D） |
-| 画面の文章 | `ja`（日本語訳）・`explanation`（解説）は日本語、それ以外は英語 |
-
-## 1日分
-
-```json
-{
-  "day": "mon",
-  "isDummy": false,
-  "sections": [ /* 大問1, 大問2, 大問3 */ ]
-}
-```
-
-- `isDummy`：仮データのときだけ `true`（画面に「仮データ」と出ます）。本番データでは書かないか `false`。
-- `note`：任意のメモ（画面には出ません）。
-
-## 大問
-
-```json
-{
-  "id": "mon-1",
-  "number": 1,
-  "type": "word",
-  "title": "単語を選ぶ",
-  "instruction": "短い英文を聞いて、内容に合う英単語を選びましょう。",
-  "questions": [ /* 問題 */ ]
-}
-```
-
-- `type`：`word`（大問1）／`conversation`（大問2）／`talk`（大問3）。
-- `title` と `instruction` は省略可（省略すると標準の文言が出ます）。大問1を「短い会話＋質問」にする場合は、`instruction` を会話向けの文言にします。
-
-## 問題
-
-```json
-{
-  "id": "mon-2-1",
-  "lines": [
-    { "speaker": "Woman", "gender": "female", "text": "英文", "ja": "日本語訳" },
-    { "speaker": "Man",   "gender": "male",   "text": "英文", "ja": "日本語訳" }
-  ],
-  "question": { "text": "質問の英文", "ja": "質問の日本語訳" },
-  "choices": [
-    { "text": "選択肢A（英語）", "ja": "日本語訳" },
-    { "text": "選択肢B（英語）", "ja": "日本語訳" },
-    { "text": "選択肢C（英語）", "ja": "日本語訳" },
-    { "text": "選択肢D（英語）", "ja": "日本語訳" }
-  ],
-  "answer": 1,
-  "explanation": "日本語の解説"
-}
-```
-
-- `id`：全問題で重複しない文字列（例：`mon-2-1`）。
-- `lines`：読み上げる順に並べます。1行＝1人の発話のまとまりです。
-  - `speaker`：話者の名前（画面の英文表示に出ます）。**同じ人は同じ名前**、別人は別の名前にします（例：`Woman 1` / `Woman 2`）。名前ごとに声が割り当てられます。同性の会話は `Man 1`/`Man 2`、`Woman 1`/`Woman 2` のように書くと、別々の声で読まれます。声は問題ごとに、おすすめの声からランダムに選ばれます（同じ問題の中では同じ声）。
-  - `gender`：`female` か `male`。声の男女を決めます。
-  - 長い独話（案内・説明）は、1人の話者のまま複数の `lines` に分けても構いません。
-- `question`：大問2・3では必須。大問1では省略できます（書く場合は `text` と `ja` が必要）。質問は音声の最後に別の声で読まれます。
-- `choices`：選択肢は大問1が英単語、大問2・3が英語の1文。
-- 日本語訳（`ja`）は「答えを見る」を押すまで表示されません。
-
-## 差し替え後の確認
-
-`index.html` を開き、月〜金のすべてが選べて、7問ずつ表示されることを確認します。
-形式に問題があると、画面にエラー内容が日本語で表示されます。
+| `id` | 全レベルで重複しない |
+| `set` | 1〜5 |
+| `type` | `conversation`（会話）か `talk`（独話） |
+| `lines` | **1行に1文**。上から順に再生する。1行が音声ファイル1つになる |
+| `speaker` | 同じ人は同じ名前。声の割り当てに使う |
+| `gender` | `female` か `male` |
+| `question` | 必須。`text` と `ja` |
+| `choices` | 4つ。それぞれ `text` と `ja` |
+| `answer` | 0〜3（0=A） |
+| `explanation` | 日本語の解説 |
