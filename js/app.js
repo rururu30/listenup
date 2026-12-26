@@ -235,7 +235,7 @@
     } else {
       window.scrollTo(0, 0);
       var target = r.level ? document.getElementById("level-" + r.level) : null;
-      if (target && target.scrollIntoView) target.scrollIntoView();
+      if (target) scrollToLevel(target);
       var f = target ? target.querySelector("h2") : document.querySelector("[data-focus]");
       if (f && typeof f.focus === "function") f.focus({ preventScroll: true });
     }
@@ -265,7 +265,7 @@
     page.appendChild(buildHeader());
     page.appendChild(h("div", { class: "hero" }, [
       h("h1", { class: "hero-title home-title", tabindex: "-1", "data-focus": "" }, [h("span", { text: "無料のレベル別" }), h("span", { text: "リスニング練習" })]),
-      h("p", { class: "hero-sub", text: "レベルを選んで、聞きたい問題の題名を押してください。" })
+      h("p", { class: "hero-sub", text: "中学1年から高校卒業程度まで、5つのレベルで英語を聞く力を練習できます。ログインは不要で、音声は何度でも聞き直せます。レベルを選んで、聞きたい問題の題名を押してください。" })
     ]));
 
     if (!Speech || !Speech.supported) {
@@ -277,13 +277,19 @@
       // 同じ目次を続けて押しても移動できるように、押すたびにスクロールする
       return h("a", { href: "#/level/" + def.n, onclick: function () {
         var el = document.getElementById("level-" + def.n);
-        if (el && location.hash === "#/level/" + def.n) el.scrollIntoView();
+        if (el && location.hash === "#/level/" + def.n) scrollToLevel(el);
       } }, [h("strong", { text: "Level " + def.n }), h("span", { text: def.note })]);
     })));
     LEVELS.forEach(function (def) { page.appendChild(buildLevel(def)); });
     page.appendChild(h("p", { class: "home-note", text:
       "音声は、お使いの端末の読み上げ機能で再生します。「再生」ボタンを押したときだけ流れ、何度でも聞き直せます。回答の記録は、この端末のブラウザに保存されます。" }));
     return page;
+  }
+
+  function scrollToLevel(el) {
+    var head = document.querySelector(".site-head");
+    if (head) el.style.scrollMarginTop = (head.offsetHeight + 12) + "px";
+    if (el.scrollIntoView) el.scrollIntoView();
   }
 
   // 左にアイコンとサイト名、右に各ページへのボタン
