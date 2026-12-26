@@ -301,8 +301,7 @@
       ]),
       h("nav", { class: "site-nav", "aria-label": "サイトメニュー" }, [
         h("a", { class: "btn-ghost", href: "#/about" }, "このサイトについて"),
-        h("a", { class: "btn-ghost", href: "#/howto" }, "使い方"),
-        h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定")
+        h("a", { class: "btn-ghost", href: "#/howto" }, "使い方")
       ])
     ]);
   }
