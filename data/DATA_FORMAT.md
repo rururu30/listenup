@@ -17,7 +17,7 @@
 ## 構成
 
 - 1レベルは50問（`conversation` 25問、`talk` 25問）
-- 1セットは10問（会話5問、独話5問）、1レベルは5セット
+- `talk` は画面では「説明文」と呼びます
 - 選択肢は全レベル4つ
 
 ## ID と音声ファイル名
@@ -43,7 +43,6 @@ window.LISTENUP_LEVELS[1] = {
   "questions": [
     {
       "id": "l1_001",
-      "set": 1,
       "type": "conversation",
       "lines": [
         { "speaker": "Man", "gender": "male", "text": "What did you do yesterday?", "ja": "昨日は何をしましたか。" },
@@ -68,8 +67,7 @@ window.LISTENUP_LEVELS[1] = {
 | 項目 | ルール |
 |---|---|
 | `id` | 全レベルで重複しない |
-| `set` | 1〜5 |
-| `type` | `conversation`（会話）か `talk`（独話） |
+| `type` | `conversation`（会話）か `talk`（説明文） |
 | `lines` | **1行に1文**。上から順に再生する。1行が音声ファイル1つになる |
 | `speaker` | 同じ人は同じ名前。声の割り当てに使う |
 | `gender` | `female` か `male` |
