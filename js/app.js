@@ -265,7 +265,10 @@
     page.appendChild(buildHeader());
     page.appendChild(h("div", { class: "hero" }, [
       h("h1", { class: "hero-title home-title", tabindex: "-1", "data-focus": "" }, [h("span", { text: "無料のレベル別" }), h("span", { text: "リスニング練習" })]),
-      h("p", { class: "hero-sub", text: "中学1年から高校卒業程度まで、5つのレベルで英語を聞く力を練習できます。ログインは不要で、音声は何度でも聞き直せます。レベルを選んで、聞きたい問題の題名を押してください。" })
+      h("p", { class: "hero-sub home-sub" }, [
+        h("span", { text: "中学1年〜高校卒業程度の5レベル。ログインは不要です。" }),
+        h("span", { text: "レベルを選んで、問題の題名を押してください。" })
+      ])
     ]));
 
     if (!Speech || !Speech.supported) {
@@ -278,7 +281,7 @@
       return h("a", { href: "#/level/" + def.n, onclick: function () {
         var el = document.getElementById("level-" + def.n);
         if (el && location.hash === "#/level/" + def.n) scrollToLevel(el);
-      } }, [h("strong", { text: "Level " + def.n }), h("span", { text: def.note })]);
+      } }, [levelIcon(def.n), h("strong", { text: "Level " + def.n }), h("span", { text: def.note })]);
     })));
     LEVELS.forEach(function (def) { page.appendChild(buildLevel(def)); });
     page.appendChild(h("p", { class: "home-note", text:
@@ -332,10 +335,15 @@
     ]);
   }
 
+  // レベルのアイコンを入れる場所（画像は css/style.css の .level-icon で指定する）
+  function levelIcon(n) {
+    return h("span", { class: "level-icon", "data-level": String(n), "aria-hidden": "true" });
+  }
+
   function buildLevel(def) {
     var list = dataInfo.levels[def.n] || [];
     var box = h("section", { class: "level", id: "level-" + def.n }, [
-      h("h2", { tabindex: "-1" }, ["Level " + def.n, h("small", { text: def.note })])
+      h("h2", { tabindex: "-1" }, [levelIcon(def.n), "Level " + def.n, h("small", { text: def.note })])
     ]);
     if (!list.length) box.appendChild(h("p", { class: "level-empty", text: "問題は準備中です。" }));
     Object.keys(TYPES).forEach(function (type) {
