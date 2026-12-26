@@ -765,3 +765,27 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 .review-head { margin-top: 16px; font-size: 0.85rem; color: var(--mute); }
 .words div { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0; }
 .words dt { font-weight: 700; color: var(--ink); }
+
+/* ---------- ヘッダー ---------- */
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+/* アイコンができたら images/icon.png を置き、background を「url(../images/icon.png) center / cover」に変える */
+.site-icon { flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--card); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+.info p { margin-top: 10px; }
+.info + .btn { margin-top: 16px; }
+
+/* ---------- 目次ボタンと題名の反応 ---------- */
+.toc a { border: 2px solid var(--hairline); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.toc a:focus-visible { border-color: var(--ink); }
+.qlist a { border-bottom-width: 2px; transition: border-color 0.15s; }
+.qlist a:focus-visible { border-bottom-color: var(--red); }
+@media (hover: hover) {
+  .toc a:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
+  .qlist a:hover { border-bottom-color: var(--red); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc a, .qlist a { transition: none; }
+  .toc a:hover { transform: none; }
+}
+.home-title span { display: inline-block; }
