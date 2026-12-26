@@ -738,3 +738,20 @@ dialog.settings::backdrop { background: rgba(0, 0, 0, 0.5); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 目次と問題一覧 ---------- */
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 16px 0; }
+.toc a { display: grid; padding: 12px; border-radius: var(--r-md); background: var(--card); color: var(--ink); text-decoration: none; }
+.toc span { font-size: 0.78rem; color: var(--mute); }
+.level { margin-top: 32px; scroll-margin-top: 12px; }
+.level h2 { font-size: 1.35rem; color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.level h2 small { margin-left: 10px; font-size: 0.85rem; font-weight: 500; color: var(--mute); }
+.level h3 { margin-top: 16px; font-size: 0.85rem; color: var(--mute); }
+.level-empty { margin-top: 10px; color: var(--mute); }
+.qlist { list-style: none; margin: 0; padding: 0; }
+.qlist a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 4px; border-bottom: 1px solid var(--hairline); color: var(--ink); text-decoration: none; }
+.qno { font-size: 0.85rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.qtitle { flex: 1; min-width: 0; }
+.qmark { font-weight: 700; color: var(--mute); }
+.qmark.ok { color: var(--ok); }
+.qmark.ng { color: var(--ng); }
