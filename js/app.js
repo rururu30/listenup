@@ -134,7 +134,7 @@
         validateQuestion(q, label, errors);
         if (q && byId[q.id]) errors.push(label + "：id「" + q.id + "」が重複しています。");
         if (errors.length !== before) return;
-        var it = { level: def.n, q: q, index: list.length, no: ("00" + (i + 1)).slice(-3) };
+        var it = { level: def.n, q: q, index: list.length, no: "問" + (i + 1) };
         list.push(it);
         byId[q.id] = it;
       });
@@ -206,6 +206,7 @@
 
   function parseRoute() {
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    if (parts[0] === "about" || parts[0] === "howto") return { name: parts[0] };
     if (parts[0] === "q" && parts[1]) return { name: "question", id: parts[1] };
     if (parts[0] === "level" && parts[1]) return { name: "home", level: parseInt(parts[1], 10) };
     return { name: "home" };
@@ -221,6 +222,8 @@
       node = renderDataError();
     } else if (r.name === "question") {
       node = renderQuestion(r.id);
+    } else if (r.name === "about" || r.name === "howto") {
+      node = renderInfo(r.name);
     }
     if (!node) node = renderHome();
 
@@ -259,13 +262,10 @@
   function renderHome() {
     document.title = "ListenUp｜英語リスニング練習";
     var page = h("div", { class: "page" });
-    page.appendChild(h("div", { class: "home-top" }, [
-      h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定")
-    ]));
-    page.appendChild(h("header", { class: "hero" }, [
-      h("p", { class: "eyebrow", text: "ENGLISH LISTENING" }),
-      h("h1", { class: "hero-title", tabindex: "-1", "data-focus": "", text: "ListenUp" }),
-      h("p", { class: "hero-sub", text: "英語リスニング練習。レベルを選んで、聞きたい問題の題名を押してください。" })
+    page.appendChild(buildHeader());
+    page.appendChild(h("div", { class: "hero" }, [
+      h("h1", { class: "hero-title home-title", tabindex: "-1", "data-focus": "" }, [h("span", { text: "無料のレベル別" }), h("span", { text: "リスニング練習" })]),
+      h("p", { class: "hero-sub", text: "レベルを選んで、聞きたい問題の題名を押してください。" })
     ]));
 
     if (!Speech || !Speech.supported) {
@@ -284,6 +284,47 @@
     page.appendChild(h("p", { class: "home-note", text:
       "音声は、お使いの端末の読み上げ機能で再生します。「再生」ボタンを押したときだけ流れ、何度でも聞き直せます。回答の記録は、この端末のブラウザに保存されます。" }));
     return page;
+  }
+
+  // 左にアイコンとサイト名、右に各ページへのボタン
+  function buildHeader() {
+    return h("header", { class: "site-head" }, [
+      h("a", { class: "brand", href: "#/" }, [
+        h("span", { class: "site-icon", "aria-hidden": "true" }),
+        h("span", { text: "ListenUp" })
+      ]),
+      h("nav", { class: "site-nav", "aria-label": "サイトメニュー" }, [
+        h("a", { class: "btn-ghost", href: "#/about" }, "このサイトについて"),
+        h("a", { class: "btn-ghost", href: "#/howto" }, "使い方"),
+        h("button", { class: "btn-ghost", type: "button", onclick: openSettings }, "⚙ 音声の設定")
+      ])
+    ]);
+  }
+
+  var INFO = {
+    about: { title: "このサイトについて", lines: [
+      "ListenUpは、無料で使えるレベル別の英語リスニング練習サイトです。",
+      "レベルは1（中学1年程度）から5（高校卒業程度）まであります。",
+      "ログインは必要ありません。回答の記録は、お使いの端末のブラウザに保存されます。"
+    ] },
+    howto: { title: "使い方", lines: [
+      "レベルを選び、問題の題名を押します。",
+      "「音声を再生」を押して聞き、4つの選択肢から答えを選びます。何度でも聞き直せます。",
+      "「英文・和訳・解説を見る」を押して確認します。",
+      "音声は、お使いの端末の読み上げ機能で再生します。"
+    ] }
+  };
+
+  function renderInfo(name) {
+    var info = INFO[name];
+    document.title = info.title + "｜ListenUp";
+    return h("div", { class: "page" }, [
+      buildHeader(),
+      h("section", { class: "qcard info" }, [
+        h("h1", { class: "step-title", tabindex: "-1", "data-focus": "", text: info.title })
+      ].concat(info.lines.map(function (t) { return h("p", { text: t }); }))),
+      h("a", { class: "btn btn-secondary btn-block", href: "#/" }, "トップへ戻る")
+    ]);
   }
 
   function buildLevel(def) {
