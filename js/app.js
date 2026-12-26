@@ -60,7 +60,7 @@
     try {
       var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
       if (s && typeof s === "object") {
-        if (typeof s.rate === "number" && s.rate >= 0.5 && s.rate <= 1.5) d.rate = s.rate;
+        if ([0.75, 1, 1.25].indexOf(s.rate) >= 0) d.rate = s.rate;
         if (typeof s.femaleVoice === "string") d.femaleVoice = s.femaleVoice;
         if (typeof s.maleVoice === "string") d.maleVoice = s.maleVoice;
       }
@@ -316,6 +316,21 @@
 
   /* ================= 問題画面 ================= */
 
+  function buildRateButtons() {
+    return h("div", { class: "rates", role: "group", "aria-label": "再生の速さ" }, [0.75, 1, 1.25].map(function (v) {
+      return h("button", {
+        type: "button", "aria-pressed": settings.rate === v ? "true" : "false",
+        onclick: function (e) {
+          settings.rate = v;
+          saveSettings();
+          if (Speech) Speech.stop();
+          var all = e.currentTarget.parentNode.children;
+          for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === e.currentTarget ? "true" : "false");
+        }
+      }, v + "倍");
+    }));
+  }
+
   function buildTranscript(q) {
     var speakers = {};
     q.lines.forEach(function (ln) { speakers[ln.speaker] = true; });
@@ -384,38 +399,40 @@
         ])));
     });
 
-    /* 結果と解説 */
+    /* 結果（解説は「確認する」の中に表示） */
     var feedback = null;
     if (answered) {
       var ok = rec.choice === q.answer;
       feedback = h("div", { class: "feedback " + (ok ? "ok" : "ng"), id: "feedback" }, [
-        h("p", { class: "fb-title", text: ok ? "○ 正解です！" : "× 不正解です。正解は " + LETTERS[q.answer] + " です。" }),
-        h("div", { class: "fb-body" }, [h("h3", { text: "解説" }), h("p", { text: q.explanation })])
-      ]);
-    } else if (rec.revealed) {
-      feedback = h("div", { class: "feedback", id: "feedback" }, [
-        h("p", { class: "fb-title", text: "答えを確認しました。正解は " + LETTERS[q.answer] + " です。" }),
-        h("div", { class: "fb-body" }, [
-          h("h3", { text: "解説" }),
-          h("p", { text: q.explanation }),
-          h("p", { class: "dlg-note", text: "この問題は「未回答」として扱われます。もう一度解くには「この問題をやり直す」を押してください。" })
-        ])
+        h("p", { class: "fb-title", text: ok ? "○ 正解です！" : "× 不正解です。正解は " + LETTERS[q.answer] + " です。" })
       ]);
     }
 
-    /* 操作ボタン */
-    var actions = h("div", { class: "actions" });
+    var retryButton = locked ? h("button", {
+      class: "btn btn-quiet", type: "button", onclick: function () { retry(dayKey, q); }
+    }, "この問題をやり直す") : null;
+
+    /* 確認する */
+    var review = h("section", { class: "qcard" }, [
+      h("h2", { class: "step-title", text: "確認する" })
+    ]);
     if (!rec.revealed) {
-      actions.appendChild(h("button", {
-        class: "btn btn-secondary", type: "button",
+      if (!answered) review.appendChild(h("p", { class: "instruction", text: "答える前に開くと、この問題は「答えを確認」になります。" }));
+      review.appendChild(h("button", {
+        class: "btn btn-secondary btn-block", type: "button", "aria-expanded": "false",
         onclick: function () { reveal(dayKey, q); }
-      }, "答えを見る（英文・日本語訳）"));
-    }
-    if (locked) {
-      actions.appendChild(h("button", {
-        class: "btn btn-quiet", type: "button",
-        onclick: function () { retry(dayKey, q); }
-      }, "この問題をやり直す"));
+      }, "英文・和訳・解説を見る"));
+    } else {
+      if (!answered) review.appendChild(h("p", { class: "instruction", text: "正解は " + LETTERS[q.answer] + " です。" }));
+      review.appendChild(buildTranscript(q));
+      if (q.words && q.words.length) {
+        review.appendChild(h("h3", { class: "review-head", text: "重要単語" }));
+        review.appendChild(h("dl", { class: "words" }, q.words.map(function (w) {
+          return h("div", null, [h("dt", { lang: "en", text: w.en }), h("dd", { text: w.ja })]);
+        })));
+      }
+      review.appendChild(h("h3", { class: "review-head", text: "解説" }));
+      review.appendChild(h("p", { text: q.explanation }));
     }
 
     var card = h("section", { class: "qcard" }, [
@@ -424,20 +441,21 @@
         h("span", { class: "sec-title", text: q.title }),
         h("span", { class: "qnum", text: it.no })
       ]),
+      h("h2", { class: "step-title", text: "聞いて答える" }),
       h("p", { class: "instruction", text: "音声を聞いて、質問の答えとして最も適切なものを選びましょう。" }),
       h("div", { class: "audio" }, [
         h("button", { id: "play-btn", class: "play", type: "button", onclick: function () { togglePlay(q); } }, [
           h("span", { class: "play-ico", "aria-hidden": "true" }),
           h("span", { class: "play-label", text: "音声を再生" })
         ]),
+        buildRateButtons(),
         h("p", { id: "audio-msg", class: "audio-msg", role: "status" }),
         h("p", { class: "hint", text: "何度でも聞けます。" + (Speech && Speech.supported ? "" : "（この環境では再生できません）") })
       ]),
       h("p", { class: "choices-label", text: "CHOICES　答えを選んでください" }),
       list,
       feedback,
-      actions,
-      rec.revealed ? buildTranscript(q) : null
+      retryButton ? h("div", { class: "actions" }, retryButton) : null
     ]);
 
     var back = "#/level/" + it.level;
@@ -457,7 +475,8 @@
           h("button", { class: "btn-ghost", type: "button", onclick: openSettings, "aria-label": "音声の設定" }, "⚙ 設定")
         ]),
         saveNotice(),
-        card
+        card,
+        review
       ]),
       h("div", { class: "navbar" }, h("div", { class: "navbar-in" }, [prev, next]))
     ]);
@@ -484,7 +503,7 @@
     rec.revealed = true;
     persist(dayKey, [q.id]);
     render({ keepScroll: true });
-    announce("答えと英文、日本語訳を表示しました。");
+    announce("英文、日本語訳、解説を表示しました。");
   }
 
   function retry(dayKey, q) {
@@ -597,18 +616,6 @@
     if (!Speech || !Speech.supported) {
       inner.appendChild(h("p", { class: "dlg-note", text: "このブラウザは音声の読み上げに対応していません。" }));
     } else {
-      var rateOut = h("output", { text: settings.rate.toFixed(2) + " 倍" });
-      var rate = h("input", { id: "set-rate", type: "range", min: "0.6", max: "1.2", step: "0.05", value: String(settings.rate) });
-      rate.addEventListener("input", function () {
-        settings.rate = parseFloat(rate.value);
-        rateOut.textContent = settings.rate.toFixed(2) + " 倍";
-        saveSettings();
-      });
-      inner.appendChild(h("div", { class: "field" }, [
-        h("label", { for: "set-rate" }, ["再生の速さ：", rateOut]),
-        rate
-      ]));
-
       [["female", "女性の声", "femaleVoice", "set-female"], ["male", "男性の声", "maleVoice", "set-male"]]
         .forEach(function (row) {
           var gender = row[0];
